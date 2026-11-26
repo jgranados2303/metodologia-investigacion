@@ -1,0 +1,969 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cápsulas Metodología II</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: aula-estudio — ruta de cápsulas arriba, reproductor (pizarra azul UG sobre papel milimetrado) a la izquierda, tutor socrático fijo a la derecha */
+:root{
+  --bg:#EDF0F5; --surface:#FFFFFF; --surface-2:#F5F7FA; --ink:#14213A; --muted:#566377; --line:#D3DAE5;
+  --brand:#1D3A66; --accent:#C7870F; --accent-ink:#7A5206; --accent-soft:#F6E7C6;
+  --stage:#132A4E; --stage-2:#0F2342; --stage-ink:#EEF3FA; --stage-muted:#A7B9D3; --stage-line:rgba(255,255,255,.07);
+  --ok:#2E7A4C; --ok-soft:#DDEFE3; --bad:#A93838; --bad-soft:#F6DEDE;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1420; --surface:#141E2E; --surface-2:#192538; --ink:#E5EBF3; --muted:#9AA7B9; --line:#26344A;
+  --brand:#9DBDF0; --accent:#E2A93C; --accent-ink:#F0C46E; --accent-soft:#3A2E14;
+  --stage:#0F2342; --stage-2:#0A1A33; --stage-ink:#EEF3FA; --stage-muted:#A7B9D3; --stage-line:rgba(255,255,255,.06);
+  --ok:#6CC08E; --ok-soft:#173326; --bad:#E58080; --bad-soft:#3A1C1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1420; --surface:#141E2E; --surface-2:#192538; --ink:#E5EBF3; --muted:#9AA7B9; --line:#26344A;
+  --brand:#9DBDF0; --accent:#E2A93C; --accent-ink:#F0C46E; --accent-soft:#3A2E14;
+  --stage:#0F2342; --stage-2:#0A1A33; --stage-ink:#EEF3FA; --stage-muted:#A7B9D3; --stage-line:rgba(255,255,255,.06);
+  --ok:#6CC08E; --ok-soft:#173326; --bad:#E58080; --bad-soft:#3A1C1C; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+.mono{font-family:var(--mono)}
+
+/* header */
+.top{padding-block:28px 18px}
+.top-in{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{margin:0 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--brand)}
+.lede{margin:8px 0 0;max-width:62ch;color:var(--muted)}
+.prog{min-width:220px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.prog b{font-size:1.4rem;color:var(--ink);font-weight:500}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+
+/* ruta */
+.ruta-scroll{overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.ruta{display:flex;gap:18px;min-width:max-content}
+.unit{display:flex;flex-direction:column;gap:8px}
+.unit-lbl{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.unit-lbl span{font-family:var(--mono);color:var(--accent-ink);margin-right:6px}
+.cards{display:flex;gap:8px}
+.card{width:168px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s, transform .2s}
+.card:hover{border-color:var(--brand)}
+.card[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.card .c-code{font-family:var(--mono);font-size:.78rem;color:var(--accent-ink);display:flex;justify-content:space-between}
+.card .c-t{font-weight:700;font-size:.9rem;line-height:1.25;min-height:2.5em}
+.card .c-m{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between}
+.card .done{color:var(--ok)}
+
+/* main grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;padding-bottom:40px}
+@media (max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}}
+.player-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+.cap-head{display:flex;flex-direction:column;gap:4px}
+.cap-head .code{font-family:var(--mono);font-size:.85rem;color:var(--accent-ink)}
+.cap-head h2{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700}
+.cap-head p{margin:0;color:var(--muted);max-width:75ch}
+
+/* stage */
+.stage-wrap{container-type:inline-size;container-name:stage}
+.stage{position:relative;aspect-ratio:16/9;background-color:var(--stage);color:var(--stage-ink);border-radius:14px;overflow:hidden;
+  background-image:linear-gradient(var(--stage-line) 1px,transparent 1px),linear-gradient(90deg,var(--stage-line) 1px,transparent 1px);background-size:2.4cqi 2.4cqi}
+.hud{position:absolute;inset:0 0 auto 0;display:flex;gap:12px;justify-content:space-between;padding:2.2cqi 3cqi;font-family:var(--mono);font-size:clamp(11px,1.35cqi,14px);color:var(--stage-muted);letter-spacing:.04em;z-index:2}
+#hudL{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#hudR{flex:none}
+.hud .rec{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-right:.5em;vertical-align:middle}
+.scene{position:absolute;inset:0;padding:7cqi 5.5cqi 4cqi;display:flex;flex-direction:column;justify-content:center;gap:2cqi;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scene h3{font-size:clamp(18px,3.6cqi,40px);font-weight:700;color:#fff}
+.scene .kick{font-family:var(--mono);color:var(--accent);font-size:clamp(11px,1.5cqi,16px);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.rv{transition:opacity .45s ease, transform .45s ease}
+.rv:not(.on){opacity:0;transform:translateY(8px)}
+.sc-title h3{font-size:clamp(26px,6.2cqi,70px);font-weight:800;line-height:1.02;max-width:16ch}
+.sc-title .sub{margin:0;font-size:clamp(14px,2.2cqi,24px);color:var(--stage-muted);max-width:40ch}
+.sc-title .ra{margin:1cqi 0 0;font-size:clamp(13px,1.7cqi,19px);max-width:62ch;border-left:3px solid var(--accent);padding-left:1.6cqi}
+.sc-title .ra span{display:block;font-family:var(--mono);font-size:.78em;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:1.3cqi}
+.pts li{font-size:clamp(14px,2.35cqi,26px);padding-left:2.6cqi;position:relative;line-height:1.3}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:1.1cqi;height:1.1cqi;min-width:7px;min-height:7px;background:var(--accent);border-radius:2px}
+.note{margin:0;font-size:clamp(12px,1.7cqi,19px);color:var(--stage-muted);font-style:italic}
+.sc-key blockquote{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(18px,3.5cqi,40px);line-height:1.2;max-width:30ch}
+.sc-key .lbl{margin:0;font-family:var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:clamp(11px,1.5cqi,16px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1.1cqi 3cqi;counter-reset:st}
+.steps.two{grid-template-columns:1fr 1fr}
+.steps li{counter-increment:st;display:grid;grid-template-columns:auto 1fr;gap:1.4cqi;align-items:baseline;font-size:clamp(13px,2cqi,22px);line-height:1.3}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:.85em}
+.cols{display:grid;gap:2cqi}
+.col{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:2cqi}
+.col h4{font-size:clamp(14px,2.3cqi,26px);color:var(--accent);margin-bottom:1cqi}
+.col ul{margin:0;padding-left:1.1em;display:grid;gap:.6cqi;font-size:clamp(12px,1.75cqi,20px);line-height:1.3}
+.tb{border-collapse:collapse;width:100%;font-size:clamp(12px,1.8cqi,20px)}
+.tb.dense{font-size:clamp(11px,1.45cqi,17px)}
+.tb td{padding:.9cqi 1.4cqi;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top;line-height:1.3}
+.tb td:first-child{font-weight:700;color:var(--accent);width:34%}
+.frm{font-family:var(--mono);font-size:clamp(15px,2.8cqi,32px);display:flex;align-items:center;gap:1.2cqi;flex-wrap:wrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center}
+.frac .num{border-bottom:2px solid var(--stage-ink);padding:0 1cqi .4cqi}
+.frac .den{padding:.4cqi 1cqi 0}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:.6cqi 3cqi;margin:0;padding:0;list-style:none;font-size:clamp(12px,1.7cqi,19px)}
+.case-card{background:var(--stage-ink);color:var(--stage-2);border-radius:10px;padding:2.2cqi 2.6cqi;font-size:clamp(13px,2.1cqi,24px);line-height:1.35;font-family:var(--display);font-weight:500;max-width:62ch}
+.case-q{font-family:var(--mono);font-size:clamp(11px,1.4cqi,15px);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.sc-check .q,.sc-reflect .q{margin:0;font-size:clamp(14px,2.4cqi,26px);font-family:var(--display);font-weight:500;line-height:1.25;max-width:56ch}
+.opts{display:grid;gap:1cqi}
+.opt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:var(--stage-ink);border-radius:8px;padding:1.1cqi 1.6cqi;text-align:left;font-size:clamp(12px,1.75cqi,19px);line-height:1.3;display:flex;gap:1.2cqi}
+.opt b{font-family:var(--mono);color:var(--accent);font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:rgba(108,192,142,.22);border-color:#6CC08E}
+.opt.bad{background:rgba(229,128,128,.2);border-color:#E58080}
+.opt:disabled{cursor:default}
+.fb{display:flex;gap:2cqi;align-items:center;flex-wrap:wrap;font-size:clamp(12px,1.7cqi,18px)}
+.fb p{margin:0;flex:1 1 30ch}
+.stbtn{background:var(--accent);color:#1b1405;border:0;border-radius:8px;padding:.9cqi 2cqi;font-weight:700;font-size:clamp(12px,1.6cqi,17px);min-height:36px}
+.stbtn.alt{background:transparent;color:var(--stage-ink);border:1px solid rgba(255,255,255,.35)}
+.reflect-row{display:flex;gap:2cqi;align-items:stretch}
+.reflect-row textarea{flex:1;min-height:12cqi;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:var(--stage-ink);padding:1.2cqi;font:inherit;font-size:clamp(13px,1.7cqi,18px);resize:vertical}
+.cd{font-family:var(--mono);font-size:clamp(20px,4.2cqi,46px);color:var(--accent);min-width:3.2ch;text-align:center;align-self:center}
+.reto{border:1px dashed var(--accent);border-radius:10px;padding:1.6cqi 2cqi;font-size:clamp(12px,1.75cqi,19px);display:flex;gap:2cqi;align-items:center;flex-wrap:wrap}
+.reto p{margin:0;flex:1 1 34ch}
+.reto strong{color:var(--accent)}
+.bigplay{position:absolute;inset:auto 0 0 0;margin:0 auto 5cqi;width:max-content;z-index:3;background:var(--accent);color:#1b1405;border:0;border-radius:999px;padding:12px 26px;font-weight:700;font-size:clamp(14px,1.9cqi,20px);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center}
+.bigplay svg{width:1em;height:1em}
+.endcard{position:absolute;inset:0;z-index:4;background:rgba(10,26,51,.94);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2cqi;padding:6cqi}
+.endcard h3{font-size:clamp(22px,4.4cqi,48px)}
+.endcard p{margin:0;color:var(--stage-muted);font-size:clamp(13px,1.8cqi,20px);max-width:52ch}
+.endcard .row{display:flex;gap:1.4cqi;flex-wrap:wrap}
+@container stage (max-width:640px){
+  .stage{aspect-ratio:auto;min-height:440px;background-size:16px 16px}
+  .scene{position:relative;inset:auto;min-height:440px;padding:48px 18px 24px}
+  .hud{padding:12px 16px}
+  .steps.two,.legend{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr!important}
+  .reflect-row{flex-direction:column}
+  .bigplay{margin-bottom:20px}
+}
+
+/* modes + video */
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+.modes button svg{width:18px;height:18px;fill:currentColor}
+.modes button small{font-family:var(--mono);font-weight:400;font-size:.72rem;color:var(--muted)}
+.modes button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+.modes button[aria-selected="true"] small{color:inherit;opacity:.8}
+.modes button:disabled{opacity:.5;cursor:default}
+#interactive{display:flex;flex-direction:column;gap:14px}
+.vidbox{display:flex;flex-direction:column;gap:10px}
+.vidbox video{width:100%;max-width:100%;aspect-ratio:16/9;background:var(--stage-2);border-radius:14px;display:block}
+.vmeta{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vmeta p{margin:0;color:var(--muted);font-size:.9rem;max-width:70ch}
+.card .vid{color:var(--accent-ink)}
+
+/* caption + segments + controls */
+.caption{background:var(--stage-2);color:var(--stage-ink);border-radius:10px;padding:10px 16px;min-height:3.6em;font-size:1rem;line-height:1.45;display:flex;align-items:center}
+.caption[hidden]{display:none!important}
+.caption:empty::before{content:"Los subtítulos aparecen aquí durante la narración.";color:var(--stage-muted);font-style:italic}
+.seg{display:flex;gap:3px;height:10px}
+.seg button{flex:var(--w) 1 0;border:0;padding:0;background:var(--line);border-radius:3px;position:relative;overflow:hidden;min-width:6px}
+.seg button i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0}
+.seg button.past i{width:100%}
+.seg button.chk{background:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cbtn{background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.cbtn svg{width:18px;height:18px;fill:currentColor}
+.cbtn.main{background:var(--brand);color:var(--surface);border-color:var(--brand);min-width:110px;font-weight:700}
+.time{font-family:var(--mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:auto}
+.ctl{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.ctl select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:36px;padding:0 8px;max-width:190px}
+.ctl input{accent-color:var(--accent)}
+
+/* below panels */
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.below{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.panel h3{font-size:1.05rem;margin-bottom:10px}
+.chapters{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.chapters button{width:100%;display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:baseline;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px}
+.chapters button:hover{background:var(--surface-2)}
+.chapters button[aria-current="true"]{background:var(--accent-soft)}
+.chapters .t{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chapters .b{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-ink)}
+.lab label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.lab .lg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab input,.lab select{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:8px;height:38px;padding:0 10px;font:inherit;font-family:var(--mono);width:100%}
+.lab .res{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lab .res div{background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.lab .res b{display:block;font-family:var(--mono);font-size:1.4rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.lab .res span{font-size:.75rem;color:var(--muted)}
+.lab .fine{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+details.panel summary{cursor:pointer;font-family:var(--display);font-weight:700}
+.trans{max-height:420px;overflow:auto;margin-top:10px;font-size:.92rem}
+.trans h4{font-size:.92rem;margin:12px 0 2px;color:var(--brand)}
+.trans p{margin:0;max-width:70ch}
+
+/* tutor */
+.tutor{position:sticky;top:max(16px, env(safe-area-inset-top, 0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 32px);min-height:520px;overflow:hidden}
+@media (max-width:1020px){.tutor{position:static;max-height:none;min-height:0}}
+.t-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.t-head h3{font-size:1.2rem}
+.mode{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.mode.ai{background:var(--ok-soft);color:var(--ok)}
+.t-head p{margin:0;font-size:.85rem;color:var(--muted)}
+.t-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+@media (max-width:1020px){.t-msgs{max-height:460px}}
+.msg{max-width:92%;padding:10px 12px;border-radius:12px;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
+.msg.a{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.msg.u{background:var(--brand);color:var(--surface);align-self:flex-end;border-top-right-radius:4px}
+.msg .who{display:block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-ink);margin-bottom:3px}
+.msg.thinking{color:var(--muted);font-style:italic}
+.t-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--accent)}
+.t-form{border-top:1px solid var(--line);padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.t-form textarea{width:100%;resize:vertical;min-height:70px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);padding:10px;font:inherit;font-size:.93rem}
+.t-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{border-radius:8px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);font-size:.88rem}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#1b1405;font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.foot{color:var(--muted);font-size:.82rem;padding-block:0 32px}
+.foot p{margin:0;max-width:95ch}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap top-in">
+  <div>
+    <p class="eyebrow">Universidad de Guayaquil · Pedagogía de las Ciencias Experimentales – Informática</p>
+    <h1>Metodología de la Investigación II</h1>
+    <p class="lede">Cápsulas de microaprendizaje de unos diez minutos en dos formatos: el video de la clase con la voz de tu docente y una cápsula interactiva con pausas activas, caso aplicado y reto. Todas incluyen un tutor socrático. PhD. John Granados Romero.</p>
+  </div>
+  <div class="prog" aria-live="polite"><b id="progNum">0</b> de <span id="progTot">10</span> cápsulas completadas<div class="bar"><i id="progBar"></i></div></div>
+</div></header>
+
+<div class="wrap"><div class="ruta-scroll"><nav class="ruta" id="ruta" aria-label="Ruta de cápsulas"></nav></div></div>
+
+<main class="wrap grid">
+  <section class="player-col" aria-label="Reproductor de la cápsula">
+    <div class="cap-head"><span class="code" id="capCode"></span><h2 id="capTitle"></h2><p id="capRa"></p></div>
+    <div class="modes" role="tablist" aria-label="Formato de la cápsula">
+      <button type="button" role="tab" id="tabVid" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11v12H4zM16 10l5-3v10l-5-3z"/></svg>Video de clase<small id="tabVidMeta"></small></button>
+      <button type="button" role="tab" id="tabInt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 19h6v1H9zM10 8l5 2.5-5 2.5z"/></svg>Cápsula interactiva<small id="tabIntMeta"></small></button>
+    </div>
+    <div class="vidbox" id="vidbox" hidden>
+      <video id="vid" controls preload="metadata" playsinline></video>
+      <div class="vmeta"><p id="vMeta"></p><button type="button" class="btn" id="vToTutor">Discutir esta clase con el tutor</button></div>
+    </div>
+    <div id="interactive">
+    <div class="stage-wrap"><div class="stage" id="stage">
+      <div class="hud"><span id="hudL"></span><span id="hudR"></span></div>
+      <div class="scene" id="scene"></div>
+      <button class="bigplay" id="bigPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Iniciar cápsula</span></button>
+      <div class="endcard" id="endCard" hidden></div>
+    </div></div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+    <div class="seg" id="seg" aria-label="Escenas"></div>
+    <div class="controls">
+      <button class="cbtn" id="bPrev" type="button" aria-label="Escena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="cbtn main" id="bPlay" type="button"><span id="bPlayTxt">Reproducir</span></button>
+      <button class="cbtn" id="bNext" type="button" aria-label="Escena siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
+      <span class="time" id="time">00:00</span>
+      <label class="ctl"><input type="checkbox" id="optVoice" checked> Voz</label>
+      <label class="ctl"><input type="checkbox" id="optSubs" checked> Subtítulos</label>
+      <label class="ctl">Velocidad <select id="optRate"><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
+      <label class="ctl" id="voiceWrap">Narrador <select id="optVoiceSel"><option value="">Predeterminado</option></select></label>
+    </div>
+    </div>
+    <div class="below">
+      <div class="panel"><h3>Escenas</h3><ol class="chapters" id="chapters"></ol></div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div class="panel lab" id="lab" hidden>
+          <h3>Laboratorio: tamaño de la muestra</h3>
+          <div class="lg">
+            <label for="lN">Población (N)<input id="lN" type="number" min="2" value="500"></label>
+            <label for="lZ">Confianza<select id="lZ"><option value="1.645">90 % (Z = 1,645)</option><option value="1.96" selected>95 % (Z = 1,96)</option><option value="2.576">99 % (Z = 2,576)</option></select></label>
+            <label for="lP">Proporción esperada (p)<input id="lP" type="number" step="0.01" min="0.01" max="0.99" value="0.5"></label>
+            <label for="lE">Error aceptable (E)<input id="lE" type="number" step="0.01" min="0.01" max="0.2" value="0.05"></label>
+          </div>
+          <div class="res">
+            <div><b id="rN">—</b><span>muestra n (población finita)</span></div>
+            <div><b id="rN0">—</b><span>n si la población fuera infinita</span></div>
+            <div><b id="rK">—</b><span>intervalo k para muestreo sistemático</span></div>
+          </div>
+          <p class="fine">n = Z²·p·q·N / [E²(N − 1) + Z²·p·q], con q = 1 − p. Se redondea hacia arriba.</p>
+        </div>
+        <details class="panel"><summary>Transcripción completa</summary><div class="trans" id="trans"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <aside class="tutor" aria-label="Tutor socrático">
+    <div class="t-head">
+      <div class="t-top"><h3>Tutor socrático</h3><span class="mode" id="tMode">Comprobando…</span></div>
+      <p>No te da respuestas: te hace preguntas hasta que llegues tú. Trabaja sobre la cápsula <b id="tCap"></b>.</p>
+    </div>
+    <div class="t-msgs" id="tMsgs" aria-live="polite"></div>
+    <div class="t-chips" id="tChips"></div>
+    <form class="t-form" id="tForm">
+      <label for="tIn" style="position:absolute;left:-9999px">Mensaje para el tutor</label>
+      <textarea id="tIn" placeholder="Escribe tu idea, tu duda o tu respuesta al reto…"></textarea>
+      <div class="t-actions">
+        <button type="button" class="btn" id="tNew">Nueva conversación</button>
+        <button type="button" class="btn" id="tStop" hidden>Detener</button>
+        <button type="submit" class="btn pri" id="tSend">Enviar</button>
+      </div>
+    </form>
+  </aside>
+</main>
+<footer class="wrap foot"><p>Contenido elaborado a partir del sílabo y de las diapositivas S1–S9 de la asignatura. La narración usa la voz sintética de tu navegador; si no hay voz disponible, la cápsula avanza en modo lectura con subtítulos. Tu progreso y tus notas se guardan solo en este navegador.</p></footer>
+
+<script>
+const CAPS = [
+{
+ id:"s1", code:"S1", unit:1, title:"El conocimiento y sus tipos",
+ ra:"Distinguir el conocimiento científico de otras formas de conocer y justificar su papel en la investigación educativa.",
+ seeds:["¿Qué diferencia hay entre creer que una estrategia funciona y saber que funciona?","Tengo una observación de mi práctica escolar, ¿cómo la vuelvo conocimiento científico?","¿Un saber técnico puede ser también científico?"],
+ socratic:["¿Qué diferencia hay, para ti, entre «creer que algo funciona» y «saber que funciona»?","Piensa en una observación de tu práctica escolar. ¿Qué tendrías que hacer para que deje de ser conocimiento empírico?","¿Qué evidencia aceptarías como suficiente para cambiar tu opinión sobre ese tema?","¿Puede un conocimiento técnico ser también científico? ¿En qué condiciones?","¿Quién más debería poder revisar tu conclusión para que la consideres válida?"],
+ reto:"Escribe una observación empírica de tu experiencia escolar y conviértela en una pregunta que pueda investigarse.",
+ scenes:[
+ {t:"title", h:"¿Cómo sabemos lo que sabemos?", sub:"Concepto, origen y tipos de conocimiento",
+  say:"Bienvenidos a la primera cápsula de Metodología de la Investigación dos. En los próximos minutos vamos a responder una pregunta que está en la base de toda investigación: ¿cómo sabemos lo que sabemos? Antes de hablar de muestras, instrumentos o informes, necesitamos entender qué es el conocimiento, de dónde proviene y por qué el conocimiento científico tiene un estatus distinto. Al terminar, ustedes podrán distinguir cuatro tipos de conocimiento y justificar por qué la investigación educativa exige el conocimiento científico."},
+ {t:"key", h:"Conocimiento", big:"Un conjunto de representaciones abstractas que se almacenan mediante la experiencia, la adquisición de información o la observación.", note:"Representar no es copiar: la mente reconstruye la realidad.",
+  say:"Partamos de una definición. El conocimiento es un conjunto de representaciones abstractas que se almacenan mediante la experiencia, la adquisición de información o la observación. Dicho de otro modo, es la posesión de datos y nociones sobre un tema, en lo específico o en lo general. Observen la palabra clave: representación. El conocimiento no es la realidad misma, es la manera en que nuestra mente la reconstruye. Por eso dos personas pueden mirar la misma aula y conocer cosas distintas. Un estudiante ve una clase aburrida. Un investigador ve variables, comportamientos y relaciones que pueden medirse."},
+ {t:"points", h:"¿Con qué recursos conocemos?", items:["La experiencia directa","Los datos que ya existen","La comprensión teórica y práctica","La educación formal"],
+  say:"¿Con qué recursos conocemos? La primera fuente es la experiencia directa, lo que vivimos. La segunda son los datos que ya existen: estadísticas, documentos, investigaciones previas. La tercera es la comprensión teórica y práctica, es decir, saber por qué algo funciona y además saber hacerlo. La cuarta es la educación, el conocimiento organizado que la sociedad transmite. En investigación usarán las cuatro, con una diferencia importante: cada fuente deberá ser verificada y citada."},
+ {t:"compare", h:"El origen del conocimiento", cols:[{h:"Pensamiento",items:["Racionalismo","La razón produce conocimiento válido","Ejemplo: la matemática"]},{h:"Experiencia",items:["Empirismo","Todo comienza en los sentidos","Observar, registrar, generalizar"]}], note:"Síntesis: el raciocinio conecta pensamiento y experiencia.",
+  say:"Ahora, el origen del conocimiento. Históricamente hubo dos grandes posiciones. El racionalismo sostiene que el conocimiento válido proviene del pensamiento, de la razón, como ocurre en la matemática. El empirismo afirma que todo conocimiento comienza en la experiencia sensible: observamos, registramos y luego generalizamos. La posición que nos interesa en metodología es la síntesis. En la adquisición del conocimiento, la conexión entre pensamiento y experiencia es decisiva: la mente concatena un proceso como consecuencia del otro, y a eso llamamos raciocinio. Una investigación es justamente eso: teoría que orienta la observación, y observación que pone a prueba la teoría."},
+ {t:"check", h:"Pausa activa", q:"Una docente nota que sus estudiantes rinden mejor en la mañana y lo da por cierto sin registrar datos. ¿Qué tipo de conocimiento predomina?", opts:["Racionalismo puro","Conocimiento empírico, aún no sistematizado","Conocimiento científico","Conocimiento filosófico"], a:1, why:"Parte de la experiencia, pero sin registro ni control. Es un buen punto de partida para una pregunta de investigación, no una conclusión.",
+  say:"Pausa activa. Lean el caso y elijan una respuesta. La cápsula continuará cuando respondan."},
+ {t:"points", h:"Conocimiento empírico", items:["Se obtiene por los sentidos","Registra objetos, cambios y fenómenos","No establece leyes ni teorías","Es el punto de partida de toda investigación"],
+  say:"Pasemos a los tipos. El primero es el conocimiento empírico. Nace de la observación directa por los sentidos. Nos damos cuenta de los objetos, de sus cambios y de sus fenómenos, pero no establecemos enlaces profundos con la realidad: no formula leyes ni teorías. No es un conocimiento inferior; es el punto de partida. Cuando un docente de bachillerato técnico nota que sus estudiantes copian código sin comprenderlo, tiene conocimiento empírico. La investigación comienza cuando decide preguntarse por qué ocurre, cuántos lo hacen y con qué consecuencias."},
+ {t:"compare", h:"Científico, filosófico y técnico", cols:[{h:"Científico",items:["Busca leyes mediante métodos","Explica el porqué","Es verificable y criticable"]},{h:"Filosófico",items:["Problemas más profundos","Objetos huidizos: verdad, educar","Avanza por reflexión y crítica"]},{h:"Técnico",items:["Realizaciones y aplicaciones","Saber qué: know that","Saber cómo: know how"]}],
+  say:"El conocimiento científico va más allá: busca leyes y explicaciones mediante métodos sistemáticos, y sus resultados pueden verificarse y criticarse. El conocimiento filosófico aborda problemas más profundos y objetos huidizos, como qué es la verdad o qué significa educar, y avanza por reflexión y crítica racional. Finalmente, el conocimiento técnico se orienta a realizaciones prácticas o aplicaciones. Aquí aparecen dos formas de saber: el saber representacional, saber qué, en inglés know that; y el saber operacional, saber cómo, know how. Un estudiante de informática que explica qué es un algoritmo tiene saber qué. Si lo programa y lo depura, demuestra saber cómo."},
+ {t:"points", h:"¿Qué hace científico a un saber?", items:["Sistemático: relaciones, no datos sueltos","Metódico: procedimiento explícito y replicable","Verificable: se contrasta con evidencia","Comunicable: se publica y se somete a crítica"],
+  say:"¿Qué convierte a un saber en científico? Cuatro rasgos. Es sistemático, porque se organiza en relaciones y no en datos sueltos. Es metódico, porque sigue un procedimiento explícito que otra persona puede repetir. Es verificable, porque puede contrastarse con evidencia. Y es comunicable: se publica para que la comunidad lo critique. Esta última característica explica por qué, al final de este curso, ustedes redactarán un informe y conocerán la estructura del artículo científico."},
+ {t:"check", h:"Pausa activa", q:"¿Cuál de estos enunciados expresa conocimiento científico?", opts:["Creo que la gamificación motiva porque a mí me motivó","Un estudio cuasiexperimental con 120 estudiantes de bachillerato de Guayaquil halló diferencias significativas en rendimiento al usar gamificación","La educación es el arte de formar personas","Sé configurar un aula virtual en Moodle"], a:1, why:"Declara método, muestra, contexto y un resultado contrastable. La primera es empírica, la tercera filosófica y la cuarta técnica.",
+  say:"Segunda pausa activa. Identifiquen el enunciado que cumple los rasgos del conocimiento científico."},
+ {t:"summary", h:"Síntesis", items:["El conocimiento es una representación de la realidad","Se origina en la conexión entre pensamiento y experiencia","Cuatro tipos: empírico, científico, filosófico y técnico","La investigación transforma lo empírico en científico mediante el método"],
+  say:"Sinteticemos. El conocimiento es una representación de la realidad. Se origina en la conexión entre pensamiento y experiencia. Distinguimos conocimiento empírico, científico, filosófico y técnico, y la investigación transforma lo empírico en científico mediante el método. Su reto: escriban una observación empírica de su experiencia escolar y conviértanla en una pregunta que pueda investigarse. Luego discútanla con el tutor socrático. No les dará la respuesta; les hará las preguntas que un buen investigador se hace."}
+ ]
+},
+{
+ id:"s2", code:"S2", unit:1, title:"Niveles, enfoques y modelos de investigación",
+ ra:"Ubicar una investigación en sus niveles (ontológico a técnico) y elegir el enfoque y el modelo coherentes con su pregunta.",
+ seeds:["No distingo el nivel metodológico del nivel técnico","¿Cuándo conviene un enfoque mixto?","Quiero comprobar si elegí bien el enfoque para mi tema"],
+ socratic:["¿Qué tipo de respuesta esperas obtener: un número, una explicación o una comprensión de significados?","Si tu pregunta empieza con «cuántos» o «en qué medida», ¿qué enfoque te sugiere? ¿Y si empieza con «cómo viven» o «qué significa»?","¿Qué diferencia hay entre decidir por qué vía investigar y decidir con qué instrumento?","Si combinas enfoques, ¿cuál responde a qué parte de tu pregunta?","¿Qué supuesto sobre la realidad está detrás de medirla con números?"],
+ reto:"Elige un problema de tu práctica y decide qué enfoque y qué modelo usarías; justifica la decisión desde la pregunta, no desde la técnica.",
+ scenes:[
+ {t:"title", h:"Del sujeto que conoce al diseño que investiga", sub:"Niveles de abstracción, niveles de la investigación, enfoques y modelos",
+  say:"En la cápsula anterior vimos qué es conocer. Ahora damos un paso hacia la investigación. Revisaremos tres niveles de abstracción del conocimiento, cinco niveles de la investigación científica, los dos enfoques principales y cuatro modelos para combinarlos. La meta es que puedan ubicar cualquier investigación en este mapa y elegir un enfoque coherente con su pregunta."},
+ {t:"steps", h:"Niveles de abstracción del conocimiento", items:["Filosófico: el sujeto percibe e interpreta la realidad física, social, cultural, económica, política y religiosa","Sociológico: la sociedad integra al sujeto, lo socializa y le da reglas","Psicológico: el sujeto piensa, razona y actúa según su perfil"],
+  say:"Comencemos por los niveles de abstracción del conocimiento. El nivel filosófico comprende la realidad externa: el ambiente físico, social, cultural, económico, político y religioso. Aquí el sujeto percibe e interpreta la realidad y se aproxima a ella. El nivel sociológico integra al sujeto, lo socializa y le da reglas: la escuela, la familia y la comunidad moldean lo que consideramos conocimiento válido. El nivel psicológico es aquel mediante el cual el sujeto piensa, razona y actúa de acuerdo con su perfil, desde el nacimiento. Estos niveles nos recuerdan que todo investigador conoce desde un lugar."},
+ {t:"steps", h:"Niveles de la investigación científica", items:["Ontológico: naturaleza de la realidad social y natural","Epistemológico: criterios de validez del conocimiento","Metodológico: vías o formas de investigar","Técnico: técnicas, instrumentos y estrategias de recolección","De contenido: la disciplina donde se aplica"],
+  say:"Ahora, los niveles de la investigación científica. El nivel ontológico se pregunta por la forma y la naturaleza de la realidad: ¿es estable y medible, o dinámica y construida en la interacción? El nivel epistemológico establece los criterios con los que se determina la validez del conocimiento; por ejemplo, la vía inductiva parte de datos concretos para llegar a la teoría. El nivel metodológico marca las vías para investigar y, en ciertos diseños, se construye a medida que se avanza. El nivel técnico se refiere a las técnicas, instrumentos y estrategias de recolección de información. Y el nivel de contenido es el campo donde se aplica: la educación, que cruza la sociología, la psicología, la economía o la antropología. Observen el orden: las decisiones técnicas dependen de las anteriores, no al revés."},
+ {t:"check", h:"Pausa activa", q:"Un investigador decide aplicar un cuestionario con escala Likert y una guía de observación. ¿En qué nivel está trabajando?", opts:["Ontológico","Epistemológico","Metodológico","Técnico"], a:3, why:"Elegir instrumentos concretos de recolección pertenece al nivel técnico. Esa elección debe derivarse de las decisiones metodológicas y epistemológicas previas.",
+  say:"Pausa activa. Identifiquen el nivel de la investigación que corresponde a esta decisión."},
+ {t:"compare", h:"Dos enfoques principales", cols:[{h:"Cuantitativo",items:["Recolecta datos para probar hipótesis","Medición numérica y análisis estadístico","Busca patrones de comportamiento"]},{h:"Cualitativo",items:["Recolecta datos sin medición numérica","Descubre o afina preguntas de investigación","Puede o no probar hipótesis"]}],
+  say:"Existen dos enfoques principales. El enfoque cuantitativo recolecta datos para probar hipótesis con base en la medición numérica y el análisis estadístico, con el fin de establecer patrones de comportamiento. El enfoque cualitativo recolecta datos sin medición numérica para descubrir o afinar preguntas de investigación, y puede o no probar hipótesis. Una regla práctica: si su pregunta dice cuántos, en qué medida o qué relación existe, apunta a lo cuantitativo. Si dice cómo viven, qué significa o cómo interpretan, apunta a lo cualitativo. Esta asignatura enfatiza el enfoque cuantitativo, pero no lo convierte en el único válido."},
+ {t:"points", h:"Cuatro modelos para combinar enfoques", items:["Mixto: ambos enfoques simultáneamente","En dos etapas: primero uno y luego el otro, en proporciones similares","Más cuantitativo: casi todo cuantitativo, con un componente cualitativo","Más cualitativo: casi todo cualitativo, con un componente cuantitativo"],
+  say:"Los modelos de investigación indican cómo combinar los enfoques. En el modelo mixto se combinan simultáneamente el cuantitativo y el cualitativo. En el modelo en dos etapas se aplica primero un enfoque y luego el otro, con un peso similar. En el modelo más cuantitativo, la mayor parte del estudio es cuantitativa y solo un componente es cualitativo. En el modelo más cualitativo ocurre lo contrario. Elegir un modelo no es una cuestión de moda: depende de qué parte de la pregunta necesita números y qué parte necesita significados."},
+ {t:"key", h:"La metodología comprende", big:"Enfoque · método · tipo de estudio · paradigma · fundamento epistemológico", note:"Cuando en un proyecto escriban «metodología», deben declarar los cinco.",
+  say:"Reunamos las piezas. La metodología comprende el enfoque, el método, el tipo de estudio, el paradigma y el fundamento epistemológico. Cuando en su proyecto redacten el capítulo de metodología, no basta con decir que harán una encuesta. Deben declarar los cinco elementos y mostrar que son coherentes entre sí."},
+ {t:"table", h:"Un caso del contexto ecuatoriano", rows:[["Problema","Uso de IA generativa en tareas de programación en bachillerato técnico de Guayaquil"],["Parte cuantitativa","Encuesta a 300 estudiantes: frecuencia de uso y rendimiento"],["Parte cualitativa","Entrevistas a 8 docentes: cómo interpretan la copia y la autoría"],["Modelo","En dos etapas: primero medir, luego comprender"]],
+  say:"Veamos un caso. Supongan que estudian el uso de inteligencia artificial generativa en las tareas de programación del bachillerato técnico en Guayaquil. Una parte de la pregunta es cuantitativa: con qué frecuencia la usan los estudiantes y si se relaciona con su rendimiento. Para eso aplican una encuesta a trescientos estudiantes. Otra parte es cualitativa: cómo interpretan los docentes la copia y la autoría. Para eso entrevistan a ocho docentes. Si primero miden y luego profundizan, están ante un modelo en dos etapas."},
+ {t:"check", h:"Pausa activa", q:"Un estudio aplica una encuesta a 400 estudiantes y, al mismo tiempo, realiza dos grupos focales con docentes, integrando ambos resultados en la discusión. ¿Qué modelo es?", opts:["Mixto","Más cualitativo","En dos etapas","Solo cuantitativo"], a:0, why:"Ambos enfoques se aplican de forma simultánea y se integran en la interpretación: modelo mixto.",
+  say:"Última pausa activa. Analicen la secuencia temporal de los enfoques en este estudio."},
+ {t:"summary", h:"Síntesis", items:["Tres niveles de abstracción: filosófico, sociológico y psicológico","Cinco niveles de la investigación, del ontológico al de contenido","Enfoque cuantitativo y cualitativo; cuatro modelos de combinación","La técnica se decide al final, desde la pregunta"],
+  say:"En síntesis. El conocimiento tiene niveles de abstracción filosófico, sociológico y psicológico. La investigación científica se organiza en niveles ontológico, epistemológico, metodológico, técnico y de contenido. Hay dos enfoques principales y cuatro modelos para combinarlos. La idea fuerza es esta: la técnica se decide al final y desde la pregunta. Su reto es elegir un problema de su práctica y justificar qué enfoque y qué modelo usarían. Pongan a prueba esa justificación con el tutor socrático."}
+ ]
+},
+{
+ id:"s3a", code:"S3a", unit:1, title:"Tipos de investigación según el objetivo",
+ ra:"Relacionar la pregunta de investigación con el tipo de investigación y el verbo del objetivo según su nivel.",
+ seeds:["¿Cómo sé si mi investigación es descriptiva o explicativa?","No entiendo la diferencia entre predictiva y proyectiva","Mi objetivo usa el verbo «conocer», ¿está bien?"],
+ socratic:["¿Qué quieres saber exactamente al terminar tu estudio? Escríbelo como pregunta.","¿Tu pregunta busca describir cómo es algo, comparar, explicar por qué ocurre o proponer una solución?","Si tu objetivo dice «explicar», ¿qué causas o factores pondrías a prueba?","¿Qué diferencia hay entre anticipar lo que ocurrirá y diseñar lo que debería hacerse?","¿Cómo comprobarías, al final, que alcanzaste ese objetivo?"],
+ reto:"Formula una pregunta de investigación, identifica el tipo de investigación que exige y redacta el objetivo general con el verbo del nivel correcto.",
+ scenes:[
+ {t:"title", h:"¿Qué quiere saber el investigador?", sub:"Del verbo del objetivo al tipo de investigación",
+  say:"Esta cápsula responde a una pregunta decisiva: ¿qué quiere saber el investigador? De esa respuesta dependen el verbo del objetivo general, el tipo de investigación y las conclusiones a las que se puede llegar. Revisaremos nueve tipos de investigación y los cuatro niveles de los objetivos. Al final podrán clasificar su propia pregunta."},
+ {t:"points", h:"Lo que define el tipo de estudio", items:["La pregunta de investigación","El verbo del objetivo general: describir, explicar, analizar…","Si se identifican características o procesos causales","El tipo de conclusiones al que se desea llegar"],
+  say:"Cuatro elementos definen el tipo de estudio. Primero, la pregunta de investigación. Segundo, el verbo del objetivo general: describir, explicar, analizar, proponer. Tercero, si se quiere identificar características de un programa o sus procesos causales. Y cuarto, el tipo de conclusiones a las que se desea llegar. Un error frecuente es elegir el tipo de investigación por costumbre y luego forzar la pregunta. El camino correcto es el inverso."},
+ {t:"compare", h:"Describir y comparar", cols:[{h:"Descriptiva",items:["¿Cómo son? ¿Dónde están? ¿Cuántos son?","Características y rasgos en un momento dado (Carrasco, 2008)","Ej.: perfil de docentes de informática en una provincia"]},{h:"Comparativa",items:["Dos o más términos frente a frente","Diferencias y similitudes","Ej.: rendimiento en clases presenciales e híbridas"]}],
+  say:"La investigación descriptiva responde a preguntas como: ¿cómo son?, ¿dónde están?, ¿cuántos son?, ¿quiénes son? Nos refiere las características, cualidades y rasgos esenciales de los hechos en un momento y tiempo determinados, según Carrasco. Un ejemplo: investigar cuántos docentes de informática egresados de universidades públicas y particulares hay en una provincia y cuál es su perfil profesional. La investigación comparativa contrasta, lo más exhaustivamente posible, dos o más términos para analizar sus diferencias y similitudes. Por ejemplo, comparar el rendimiento de estudiantes en modalidad presencial y en modalidad híbrida."},
+ {t:"compare", h:"Analizar y explicar", cols:[{h:"Analítica",items:["Descompone el fenómeno en sus elementos","Luego los reintegra para comprender relaciones","Ej.: componentes de una competencia digital docente"]},{h:"Explicativa",items:["¿Por qué ocurre? ¿Cuáles son sus causas?","Formula y contrasta hipótesis","Ej.: factores del éxito escolar en primaria"]}],
+  say:"La investigación analítica entiende el análisis como la descomposición de un fenómeno en sus elementos constitutivos, para luego reintegrarlos y comprender sus relaciones. Por ejemplo, desagregar la competencia digital docente en sus áreas y estudiar cómo se relacionan. La investigación explicativa parte de preguntas del tipo: ¿por qué ha ocurrido?, ¿cuáles son las causas o motivos del fenómeno? Su núcleo es formular y contrastar hipótesis. Un ejemplo: ¿cuáles son los factores determinantes del éxito escolar en la educación primaria?"},
+ {t:"check", h:"Pausa activa", q:"«¿Cuáles son las causas del abandono de la carrera en primer semestre?» ¿Qué tipo de investigación exige?", opts:["Descriptiva","Comparativa","Explicativa","Proyectiva"], a:2, why:"Pregunta por causas: requiere formular y contrastar hipótesis, propio de la investigación explicativa.",
+  say:"Pausa activa. Lean la pregunta y elijan el tipo de investigación que exige."},
+ {t:"compare", h:"Anticipar y proponer", cols:[{h:"Predictiva",items:["Anticipa situaciones futuras","Parte de exploración, descripción y explicación previas","Ej.: prever la deserción a partir de indicadores del primer parcial"]},{h:"Proyectiva",items:["Propone un plan, programa o modelo","Parte de un diagnóstico de necesidades","También llamada proyecto factible"]}],
+  say:"Dos tipos se confunden con frecuencia. La investigación predictiva anticipa situaciones futuras: prevé contingencias a partir de lo que ya se ha explorado, descrito y explicado. Por ejemplo, prever qué estudiantes tienen riesgo de deserción a partir de los indicadores del primer parcial. La investigación proyectiva, en cambio, elabora una propuesta, un plan, un programa o un modelo como solución a un problema práctico, a partir de un diagnóstico preciso de necesidades. También se conoce como proyecto factible. Un ejemplo de las diapositivas: ¿cuáles serían las características de un programa de capacitación para tutores de trabajos de grado de la Universidad de Guayaquil? Predecir es anticipar; proyectar es diseñar."},
+ {t:"points", h:"Interactiva, confirmatoria y evaluativa", items:["Interactiva: aprende de los cambios al intervenir la realidad","Confirmatoria: verifica relaciones entre variables","Evaluativa: valora el logro de los objetivos de un programa","Ej.: ¿en qué medida un sistema de posgrado ha sido efectivo?"],
+  say:"Completemos el mapa. La investigación interactiva tiene el propósito de aprender de los cambios: el investigador interviene la realidad y estudia lo que ocurre. La confirmatoria busca verificar si existe relación entre variables, como en un estudio que somete a prueba una hipótesis. La evaluativa valora en qué medida un programa alcanza los objetivos propuestos. El ejemplo de las diapositivas es claro: ¿en qué medida el sistema nacional de educación avanzada, diseñado para superar las deficiencias del posgrado en Ecuador, ha resultado efectivo?"},
+ {t:"table", h:"Niveles de los objetivos", rows:[["Perceptual","Explorar · Describir"],["Aprehensivo","Comparar · Analizar"],["Comprensivo","Explicar · Predecir · Proponer"],["Integrativo","Modificar · Confirmar · Evaluar"]],
+  say:"Los tipos de investigación se ordenan en cuatro niveles de objetivos. El nivel perceptual incluye explorar y describir. El aprehensivo incluye comparar y analizar. El comprensivo incluye explicar, predecir y proponer. El integrativo incluye modificar, confirmar y evaluar. Cada nivel supone los anteriores: no se puede explicar lo que todavía no se ha descrito. Por eso, un objetivo general de nivel integrativo suele necesitar objetivos específicos de niveles previos."},
+ {t:"check", h:"Pausa activa", q:"«Diseñar un programa de formación en didáctica digital para docentes de bachillerato técnico.» ¿Qué tipo de investigación y qué nivel corresponden?", opts:["Predictiva, nivel comprensivo","Proyectiva, nivel comprensivo","Evaluativa, nivel integrativo","Descriptiva, nivel perceptual"], a:1, why:"«Diseñar» pertenece a proponer: investigación proyectiva, ubicada en el nivel comprensivo.",
+  say:"Pausa activa. Identifiquen el verbo y ubíquenlo en el tipo y el nivel correctos."},
+ {t:"summary", h:"Síntesis", items:["La pregunta define el tipo, no al revés","Nueve tipos: descriptiva, comparativa, analítica, explicativa, predictiva, proyectiva, interactiva, confirmatoria y evaluativa","Cuatro niveles: perceptual, aprehensivo, comprensivo e integrativo","El verbo del objetivo debe pertenecer al nivel del tipo elegido"],
+  say:"Sinteticemos. La pregunta de investigación define el tipo de estudio. Revisamos nueve tipos y cuatro niveles de objetivos, y aprendimos que el verbo del objetivo general debe pertenecer al nivel del tipo elegido. Su reto: formulen una pregunta, identifiquen el tipo de investigación que exige y redacten el objetivo general con el verbo correcto. Llévenlo al tutor socrático para someterlo a prueba."}
+ ]
+},
+{
+ id:"s3b", code:"S3b", unit:1, title:"Población, muestra y muestreo",
+ ra:"Delimitar la población, seleccionar el tipo de muestreo y calcular un tamaño de muestra adecuado y representativo.",
+ lab:"muestra",
+ seeds:["¿Cuándo puedo trabajar con toda la población y no con una muestra?","No sé si usar muestreo estratificado o por conglomerados","¿Por qué se usa p = 0,5 en la fórmula?"],
+ socratic:["¿Quiénes son, exactamente, las unidades de análisis de tu estudio?","¿Conoces el número total de esas unidades? ¿Tienes una lista de ellas?","Si eliges a los estudiantes que tienes más cerca, ¿qué grupos podrían quedar fuera?","¿Qué te garantiza que tu muestra sea representativa? ¿Y qué te garantiza que sea adecuada?","Si tus resultados no se pueden generalizar, ¿qué sí puedes afirmar con ellos?"],
+ reto:"Define la población de tu estudio, sus criterios de inclusión y exclusión, el tipo de muestreo y calcula el tamaño de la muestra con el laboratorio.",
+ scenes:[
+ {t:"title", h:"¿A quiénes vamos a estudiar?", sub:"Población, muestra, muestreo y tamaño de la muestra",
+  say:"Toda investigación cuantitativa debe responder una pregunta práctica: ¿a quiénes vamos a estudiar? En esta cápsula distinguiremos universo, población y muestra; revisaremos los criterios de inclusión y exclusión; los tipos de muestreo probabilístico y no probabilístico; y la fórmula para calcular el tamaño de la muestra. Debajo del reproductor encontrarán un laboratorio para hacer el cálculo."},
+ {t:"compare", h:"Universo y población", cols:[{h:"Población infinita",items:["Se desconoce el número de unidades","Marco muestral no disponible","Ej.: estudiantes que usan IA generativa en el país"]},{h:"Población finita",items:["Se conoce el número exacto","Marco muestral disponible","Ej.: estudiantes de 3.º BGU técnico de un colegio fiscal"]}], note:"Marco muestral: la lista que permite identificar a cada unidad de análisis.",
+  say:"Distingamos. Cuando se desconoce el número exacto de unidades de análisis hablamos de una población infinita, y normalmente no disponemos de un marco muestral. Cuando se conoce el número exacto, la población es finita y sí tenemos marco muestral. El marco muestral es la fuente de información que permite identificar a cada unidad de análisis para extraer la muestra, por ejemplo la nómina oficial de matriculados. Observen: solo cuando la población es muy grande se justifica trabajar con una muestra. Si su población es un paralelo de treinta y cinco estudiantes, estudien a todos."},
+ {t:"compare", h:"Criterios sobre la población", cols:[{h:"Inclusión",items:["Características que deben tener las unidades para formar parte del estudio","Ej.: matriculados en 3.º BGU técnico informática en 2026"]},{h:"Exclusión",items:["Características que dejan fuera a unidades que cumplen la inclusión","Ej.: estudiantes con menos del 70 % de asistencia"]}],
+  say:"Sobre la población se aplican dos tipos de criterios. Los criterios de inclusión son las características que deben tener las unidades de análisis para formar parte de la población de estudio. Los criterios de exclusión son las características que hacen que una unidad, aun cumpliendo la inclusión, no forme parte del estudio. Por ejemplo, incluimos a los estudiantes matriculados en tercero de bachillerato técnico en informática, y excluimos a quienes tienen menos del setenta por ciento de asistencia, porque no recibieron la intervención completa."},
+ {t:"key", h:"La regla de oro", big:"Muestra representativa + muestra adecuada = resultados generalizables", note:"Representativa: la garantiza la selección (muestreo). Adecuada: la garantiza el tamaño.",
+  say:"Esta es la regla de oro. La selección de la muestra, es decir, el muestreo, garantiza que la muestra sea representativa. El tamaño de la muestra garantiza que sea adecuada. Solo cuando la muestra es representativa y adecuada, los resultados pueden generalizarse o inferirse a la población de origen. Una muestra enorme pero mal seleccionada no es representativa; una muestra bien seleccionada pero diminuta no es adecuada."},
+ {t:"table", h:"Muestreo probabilístico", rows:[["Simple","Sorteo o tabla de números aleatorios. Requiere marco muestral."],["Sistemático","Intervalo k = N / n: uno de cada 5, de cada 10…"],["Estratificado","Subgrupos homogéneos por dentro; muestra aleatoria de cada estrato"],["Conglomerados","Grupos naturales (cantones, colegios, paralelos); se sortean grupos completos"]],
+  say:"En el muestreo probabilístico, toda unidad de análisis tiene la misma probabilidad de ser elegida; por eso también se llama aleatorizado. El muestreo aleatorio simple es útil en poblaciones pequeñas, requiere marco muestral y usa un sorteo o una tabla de números aleatorios. El sistemático usa un intervalo igual al tamaño de la población dividido para el tamaño de la muestra: uno de cada cinco, uno de cada diez. El estratificado divide la población en estratos, por ejemplo por jornada o por sexo, y elige una muestra aleatoria de cada uno; busca homogeneidad dentro del estrato y heterogeneidad entre estratos. El de conglomerados separa un área en grupos naturales, como cantones, colegios o paralelos, y sortea grupos completos; aquí ocurre lo inverso: homogeneidad entre conglomerados y heterogeneidad dentro de ellos."},
+ {t:"check", h:"Pausa activa", q:"Se quiere estudiar a estudiantes de colegios fiscales de Guayaquil. Se sortean 6 colegios y se encuesta a todos los estudiantes de 3.º BGU de esos colegios. ¿Qué muestreo es?", opts:["Aleatorio simple","Sistemático","Estratificado","Por conglomerados"], a:3, why:"La unidad sorteada es el colegio, un grupo natural completo: muestreo por conglomerados.",
+  say:"Pausa activa. Identifiquen qué se está sorteando: ¿personas o grupos?"},
+ {t:"points", h:"Muestreo no probabilístico", items:["Las unidades no tienen la misma probabilidad de ser elegidas","Accidental: casos raros o de muy baja frecuencia","Voluntario: los sujetos se ofrecen a participar","Intencional o por conveniencia: el investigador decide a quiénes estudiar"], note:"Límite: los resultados no se pueden generalizar estadísticamente.",
+  say:"En el muestreo no probabilístico, las unidades no tienen la misma probabilidad de ser elegidas. El accidental se usa con casos raros o de muy baja frecuencia. El voluntario ocurre cuando los sujetos se someten por su propia decisión al estudio, como en un formulario difundido por redes sociales. El intencional o por conveniencia ocurre cuando el investigador decide a quiénes investigar, por ejemplo los diez primeros que llegan. Es legítimo en estudios exploratorios y cualitativos, pero tiene un límite que deben declarar: sus resultados no se pueden generalizar estadísticamente a la población."},
+ {t:"formula", h:"Tamaño de muestra para población finita", legend:["Z = 1,96 para un nivel de confianza del 95 %","E = error aceptable, por ejemplo 0,05","p = probabilidad de éxito; q = 1 − p","N = tamaño de la población"], note:"Ej.: N = 500, Z = 1,96, p = 0,5, E = 0,05 → n ≈ 218",
+  say:"Para estimar proporciones en una población finita se usa esta fórmula. Ene es igual a zeta al cuadrado por p por q por N, dividido para el error al cuadrado por N menos uno, más zeta al cuadrado por p por q. Zeta es uno coma noventa y seis para un nivel de confianza del noventa y cinco por ciento. E es el error aceptable, normalmente cinco por ciento. P es la probabilidad de éxito y q es uno menos p. Los valores de p y q se toman de investigaciones previas similares; si no existen, se usa p igual a cero coma cinco, que produce la muestra más grande y por tanto la más segura, o se realiza un piloto de unos treinta individuos. Con una población de quinientos estudiantes, el resultado es aproximadamente doscientos dieciocho. Para variables cuantitativas, la fórmula usa la desviación estándar en lugar de p y q."},
+ {t:"key", h:"Unidad de análisis", big:"La unidad indivisible de la que se obtienen los datos de las variables y sus indicadores.", note:"Estudiante, docente, paralelo, aula virtual, tarea entregada…",
+  say:"Cerremos con un concepto que ordena todo lo anterior: la unidad de análisis. Es la unidad indivisible de la cual se obtienen los datos de las variables y de sus indicadores. Puede ser un estudiante, un docente, un paralelo, un aula virtual o incluso una tarea entregada. Si no definen bien la unidad de análisis, no podrán definir la población, ni el marco muestral, ni el instrumento."},
+ {t:"summary", h:"Síntesis", items:["Población finita o infinita según se conozca N y exista marco muestral","Criterios de inclusión y exclusión delimitan la población","Muestreo → representatividad; tamaño → adecuación","Probabilístico: simple, sistemático, estratificado, conglomerados"],
+  say:"En síntesis: la población es finita o infinita según conozcamos su tamaño y tengamos marco muestral. Los criterios de inclusión y exclusión la delimitan. El muestreo garantiza la representatividad y el tamaño garantiza la adecuación. Su reto: definan la población de su estudio, sus criterios, el tipo de muestreo, y calculen el tamaño de la muestra en el laboratorio. Después, defiendan sus decisiones ante el tutor socrático."}
+ ]
+},
+{
+ id:"s4", code:"S4", unit:2, title:"El marco teórico: funciones y estructura",
+ ra:"Explicar las funciones del marco teórico y organizar sus componentes a partir de una revisión bibliográfica rigurosa.",
+ seeds:["¿Qué diferencia hay entre antecedentes y bases teóricas?","¿Qué normas van en el marco legal de un proyecto educativo en Ecuador?","¿Cuántos antecedentes necesito?"],
+ socratic:["¿Para qué le sirve a tu proyecto el marco teórico, además de cumplir un formato?","¿Qué teoría explica mejor la relación entre tus variables? ¿Por qué esa y no otra?","Si un antecedente obtuvo resultados contrarios a tu hipótesis, ¿lo incluirías? ¿Por qué?","¿Qué conceptos de tu título necesitas definir para que un lector no los interprete de otra forma?","¿Qué norma ecuatoriana da sustento legal a tu problema y qué dice exactamente?"],
+ reto:"Elabora el índice del marco teórico de tu proyecto con al menos tres antecedentes (autor, año, hallazgo) y la teoría principal que sustenta tus variables.",
+ scenes:[
+ {t:"title", h:"El marco teórico", sub:"Para qué sirve y cómo se estructura",
+  say:"El marco teórico es la parte del proyecto que más se copia y la que menos se comprende. En esta cápsula veremos para qué sirve, cuáles son sus componentes y cómo construirlo desde una revisión bibliográfica rigurosa. La idea central es que el marco teórico no es un resumen de libros, sino el argumento que sostiene su investigación."},
+ {t:"points", h:"Funciones del marco teórico", items:["Prevenir errores cometidos en estudios previos","Orientar cómo se realizará el estudio","Ampliar el horizonte y centrar el problema","Conducir a la formulación de hipótesis","Servir de referencia para interpretar los resultados"],
+  say:"¿Para qué sirve? Primero, para prevenir errores que se cometieron en otros estudios. Segundo, para orientar cómo se realizará el estudio: qué variables, qué instrumentos, qué población se han usado antes. Tercero, para ampliar el horizonte y, al mismo tiempo, centrar el problema y evitar desviaciones. Cuarto, para conducir a la formulación de hipótesis que luego se someterán a prueba. Y quinto, para ofrecer un marco de referencia con el cual interpretar los resultados. Si un marco teórico no cumple estas funciones, es relleno."},
+ {t:"steps", h:"Componentes", items:["Antecedentes","Marco contextual","Bases teóricas","Marco conceptual","Marco legal","Glosario"],
+  say:"En el caso que analizamos en clase, un estudio sobre orientación vocacional y ocupacional, el marco teórico consta de seis componentes: antecedentes, marco contextual, bases teóricas, marco conceptual, marco legal y glosario. Revisemos cada uno con su pregunta guía."},
+ {t:"compare", h:"Antecedentes y marco contextual", cols:[{h:"Antecedentes",items:["¿Qué se ha investigado antes sobre mi problema?","Autor, año, objetivo, método, hallazgo","Preferir estudios recientes y revisados por pares"]},{h:"Marco contextual",items:["¿Dónde ocurre el problema?","Institución, comunidad, características","Ej.: colegio fiscal técnico de Guayaquil"]}],
+  say:"Los antecedentes responden a la pregunta: ¿qué se ha investigado antes sobre mi problema? Cada antecedente debe reportar autor, año, objetivo, método y hallazgo principal, y cerrar con un comentario sobre cómo aporta a su estudio. Prefieran estudios recientes, revisados por pares, de bases como Scopus, SciELO, Redalyc o del repositorio de la Universidad de Guayaquil. El marco contextual responde a otra pregunta: ¿dónde ocurre el problema? Describe la institución o comunidad donde se investiga, por ejemplo un colegio fiscal técnico de Guayaquil, con los datos que ayudan a comprender el fenómeno."},
+ {t:"check", h:"Pausa activa", q:"«Rodríguez (2023) aplicó una encuesta a 210 docentes de Manabí y halló que el 64 % usa IA para planificar.» ¿En qué componente va?", opts:["Marco conceptual","Antecedentes","Marco legal","Glosario"], a:1, why:"Es un estudio previo con autor, año, método y hallazgo: es un antecedente.",
+  say:"Pausa activa. Ubiquen este fragmento en el componente correcto del marco teórico."},
+ {t:"compare", h:"Bases teóricas y marco conceptual", cols:[{h:"Bases teóricas",items:["Teorías que explican las variables","Organizadas por variable y dimensión","Discusión entre autores, no citas sueltas"]},{h:"Marco conceptual",items:["Definición precisa de las variables","Cómo las entiende este estudio","Base para operacionalizar"]}],
+  say:"Las bases teóricas presentan las teorías que explican sus variables. Organícenlas por variable y por dimensión, y hagan dialogar a los autores: dónde coinciden, dónde discrepan y qué postura adopta su estudio. Un marco teórico que encadena citas sin discusión no demuestra comprensión. El marco conceptual, en cambio, define con precisión cómo entiende su estudio cada variable. Esa definición es la base de la operacionalización, es decir, de las dimensiones e indicadores que luego medirá el instrumento."},
+ {t:"compare", h:"Marco legal y glosario", cols:[{h:"Marco legal",items:["Normas que sustentan el problema","Constitución 2008 (arts. 26, 27, 350)","LOES, Reglamento de Régimen Académico (CES), LOEI"]},{h:"Glosario",items:["Términos técnicos del estudio","Definiciones breves y citadas","Orden alfabético"]}],
+  say:"El marco legal reúne las normas que dan sustento al problema. En Ecuador, para proyectos educativos suelen citarse la Constitución de dos mil ocho, en sus artículos veintiséis y veintisiete sobre el derecho a la educación y el trescientos cincuenta sobre la finalidad del sistema de educación superior; la Ley Orgánica de Educación Superior; el Reglamento de Régimen Académico del Consejo de Educación Superior; y la Ley Orgánica de Educación Intercultural. No basta con nombrar la norma: citen el artículo y expliquen su relación con el problema. El glosario define brevemente los términos técnicos del estudio, en orden alfabético y con su fuente."},
+ {t:"steps", h:"Cómo construirlo", items:["Buscar en bases académicas con palabras clave","Seleccionar por pertinencia, actualidad y calidad","Fichar: autor, año, idea, página","Sintetizar por variable y contrastar autores","Citar y referenciar en APA 7"],
+  say:"¿Cómo se construye? Primero, busquen en bases académicas con palabras clave en español e inglés. Segundo, seleccionen por pertinencia, actualidad y calidad de la fuente. Tercero, fichen cada lectura: autor, año, idea central y página. Cuarto, sinteticen por variable y contrasten autores. Quinto, citen y referencien en normas APA, séptima edición. Una advertencia sobre la inteligencia artificial: puede ayudarles a buscar o a organizar ideas, pero también puede inventar referencias. Toda cita debe verificarse en la fuente original."},
+ {t:"check", h:"Pausa activa", q:"¿Cuál es el problema principal de un marco teórico formado por veinte citas textuales encadenadas?", opts:["Usa demasiadas fuentes","No discute ni sintetiza: no construye un argumento propio","No cumple el formato APA","Debería tener solo antecedentes"], a:1, why:"El marco teórico es un argumento. Sin síntesis ni contraste entre autores no cumple sus funciones, aunque tenga muchas fuentes.",
+  say:"Pausa activa. Piensen en las funciones que revisamos al inicio."},
+ {t:"summary", h:"Síntesis", items:["El marco teórico es el argumento que sostiene la investigación","Seis componentes: antecedentes, contextual, bases teóricas, conceptual, legal y glosario","Las definiciones conceptuales alimentan la operacionalización","Toda referencia se verifica en la fuente original"],
+  say:"En síntesis: el marco teórico es el argumento que sostiene la investigación, no un resumen de lecturas. Tiene seis componentes y cada uno responde a una pregunta. Las definiciones conceptuales alimentan la operacionalización de variables. Su reto: elaboren el índice del marco teórico de su proyecto con al menos tres antecedentes y la teoría principal que sustenta sus variables. Discutan con el tutor socrático por qué eligieron esa teoría."}
+ ]
+},
+{
+ id:"s5", code:"S5", unit:2, title:"Anatomía de un proyecto: el caso de orientación vocacional",
+ ra:"Evaluar la coherencia entre problema, objetivos, justificación y bases teóricas en un proyecto de investigación real.",
+ seeds:["¿Cómo verifico que mis objetivos responden a mi formulación del problema?","¿Qué diferencia hay entre alcances y limitaciones?","¿Cómo adaptaría este caso al contexto ecuatoriano?"],
+ socratic:["Lee tu pregunta de investigación y tu objetivo general. ¿Responden a lo mismo?","¿Cada objetivo específico aporta una parte necesaria para alcanzar el general?","¿Qué evidencia ofrece tu justificación de que el problema es relevante y no solo interesante?","¿Qué no podrá hacer tu estudio? ¿Lo has declarado como limitación?","¿Qué teoría citarías para explicar tu variable principal y qué supuesto hace esa teoría?"],
+ reto:"Construye la cadena de coherencia de tu proyecto: pregunta → objetivo general → tres objetivos específicos → teoría que los sustenta.",
+ scenes:[
+ {t:"title", h:"Anatomía de un proyecto", sub:"Lectura crítica de un caso: orientación vocacional y ocupacional",
+  say:"En esta cápsula leeremos un proyecto de investigación como lo haría un evaluador. El caso, tomado de las diapositivas de clase, estudia la orientación vocacional y ocupacional de estudiantes de educación media en instituciones públicas. Recorreremos su problema, sus objetivos, su justificación, sus alcances y su marco teórico, y verificaremos si todas las piezas son coherentes."},
+ {t:"points", h:"Introducción y planteamiento", items:["La educación como proceso de desarrollo de capacidades frente a demandas cambiantes","La orientación vocacional no puede ser un incidente aislado","Problema: decisiones de carrera sin acompañamiento sistemático","El planteamiento describe el qué, el dónde y el porqué"],
+  say:"La introducción sitúa la educación como un proceso continuo de desarrollo de capacidades frente a las demandas cambiantes de la sociedad, y afirma que la orientación vocacional no puede ser un incidente aislado al final de la escolaridad. El planteamiento del problema describe la situación: estudiantes que toman decisiones de carrera sin un acompañamiento sistemático, en un contexto de oferta educativa y laboral cambiante. Observen la lógica: el planteamiento describe qué ocurre, dónde ocurre y por qué es un problema."},
+ {t:"key", h:"Formulación del problema", big:"¿Qué factores externos e internos influyen en los estudiantes de media diversificada para una acertada elección profesional u ocupacional?", note:"Una sola pregunta, con variables identificables y una población definida.",
+  say:"La formulación del problema condensa todo en una pregunta: ¿qué factores externos e internos influyen en los estudiantes de media diversificada para una acertada elección profesional u ocupacional? Analicémosla. Tiene una variable que influye, los factores externos e internos; una variable que recibe la influencia, la elección profesional; y una población, los estudiantes de media diversificada. Una buena formulación permite anticipar el tipo de investigación: aquí se buscan factores que influyen, lo que apunta a un nivel explicativo."},
+ {t:"points", h:"Objetivos del caso", items:["General: determinar los factores que influyen en la orientación vocacional y ocupacional de los estudiantes","Específico 1: determinar la influencia de variables personales y contextuales","Específico 2: diagnosticar los procesos de orientación en las instituciones","Específico 3: analizar limitaciones y posibilidades vocacionales y ocupacionales"],
+  say:"El objetivo general es determinar los factores que influyen en la orientación vocacional y ocupacional de los estudiantes en las instituciones públicas de media diversificada. Los objetivos específicos son tres: determinar la influencia de las variables personales y contextuales en la toma de decisiones; diagnosticar los procesos de orientación en las instituciones; y analizar los resultados en términos de limitaciones y posibilidades vocacionales y ocupacionales. Pregúntense: ¿la suma de los tres específicos permite alcanzar el general? En este caso, sí: hay diagnóstico, relación entre variables y análisis de resultados."},
+ {t:"check", h:"Pausa activa", q:"¿Qué relación debe existir entre la formulación del problema y el objetivo general?", opts:["El objetivo repite la pregunta en forma afirmativa con un verbo en infinitivo","Son independientes","El objetivo debe ser más amplio que la pregunta","La pregunta se redacta después de los resultados"], a:0, why:"El objetivo general traduce la pregunta en una acción investigable: mismas variables, misma población, verbo en infinitivo.",
+  say:"Pausa activa. Comparen la pregunta con el objetivo general que acaban de ver."},
+ {t:"compare", h:"Justificación, alcances y limitaciones", cols:[{h:"Justificación",items:["¿Por qué y para qué investigar?","Relevancia social, práctica y teórica","A quién beneficia"]},{h:"Alcances",items:["Hasta dónde llega el estudio","Población, lugar y tiempo","Qué aportará"]},{h:"Limitaciones",items:["Lo que el estudio no podrá hacer","Acceso, tiempo, recursos","Se declaran, no se ocultan"]}],
+  say:"La justificación responde por qué y para qué investigar: su relevancia social, su utilidad práctica y su aporte teórico, y a quién beneficia. Los alcances precisan hasta dónde llega el estudio: qué población, en qué lugar y en qué tiempo. Las limitaciones declaran lo que el estudio no podrá hacer, por ejemplo por la escasa información disponible sobre los procesos de orientación o por el acceso a las instituciones. Un proyecto honesto declara sus limitaciones; ocultarlas debilita la credibilidad de los resultados."},
+ {t:"points", h:"Antecedentes del caso", items:["Pocas investigaciones previas sobre orientación vocacional en el contexto estudiado","Estudios descriptivos sobre problemas del estudiantado al elegir carrera","Programas nacionales de orientación como referencia","Cada antecedente se vincula con el problema propio"],
+  say:"En los antecedentes, el caso reconoce que las investigaciones sobre orientación vocacional en su contexto eran escasas, y recupera estudios descriptivos sobre los problemas que enfrentan los estudiantes al elegir carrera, así como programas nacionales de orientación. Lo valioso es que cada antecedente se vincula con el problema propio. Ese es el modelo a seguir: no acumulen estudios; expliquen qué aporta cada uno a su investigación."},
+ {t:"table", h:"Bases teóricas del caso", rows:[["Frank Parsons","Rasgos y factores: conocerse, conocer las ocupaciones y razonar la relación"],["John Holland","Tipos de personalidad y ambientes (RIASEC): la elección expresa la personalidad"],["Carl Rogers","Conocimiento de sí mismo y campo de experiencias"],["Dimensiones","La vocación, el sujeto que elige y el papel de la familia"]],
+  say:"Las bases teóricas se organizan en dimensiones: la vocación y su relación con el universo del sujeto, el sujeto a orientar en la elección vocacional y el papel de la familia. Tres teorías las sustentan. La teoría de rasgos y factores de Frank Parsons propone que una buena elección exige conocerse, conocer las ocupaciones y razonar la relación entre ambos. John Holland plantea que la elección vocacional expresa la personalidad, con seis tipos conocidos por la sigla RIASEC. Y Carl Rogers aporta el conocimiento de sí mismo y el campo de experiencias de la persona. Observen que las tres teorías explican la variable principal desde ángulos distintos y complementarios."},
+ {t:"key", h:"Transferencia al contexto ecuatoriano", big:"¿Qué factores influyen en la elección de carrera de estudiantes de bachillerato técnico en informática atendidos por el DECE?", note:"Mismo diseño, nuevo contexto: población, marco legal y antecedentes deben cambiar.",
+  say:"Transfiramos el caso. En Ecuador, la orientación vocacional en el sistema escolar está a cargo del Departamento de Consejería Estudiantil, el DECE. Una formulación adaptada podría ser: ¿qué factores influyen en la elección de carrera de los estudiantes de bachillerato técnico en informática atendidos por el DECE? El diseño puede conservarse, pero la población, el marco contextual, el marco legal y los antecedentes deben construirse para el nuevo contexto."},
+ {t:"summary", h:"Síntesis", items:["Pregunta, objetivo general y específicos forman una cadena","La justificación argumenta relevancia; alcances y limitaciones delimitan","Las bases teóricas explican las variables desde varios ángulos","Leer como evaluador: buscar coherencia entre partes"],
+  say:"En síntesis: un proyecto sólido es una cadena coherente entre pregunta, objetivo general, objetivos específicos y bases teóricas. La justificación argumenta la relevancia, y los alcances y limitaciones delimitan el estudio. Su reto: construyan la cadena de coherencia de su proyecto, desde la pregunta hasta la teoría, y pídanle al tutor socrático que la ponga a prueba."}
+ ]
+},
+{
+ id:"s6", code:"S6", unit:2, title:"El proyecto educativo: problema y objetivos",
+ ra:"Describir un problema educativo y redactar objetivos general y específicos coherentes, medibles y con el verbo del nivel adecuado.",
+ seeds:["¿Cómo sé si mi objetivo es medible?","¿Por qué no puedo usar «conocer» o «comprender» como verbo?","Revisa conmigo la coherencia entre mi objetivo general y mis específicos"],
+ socratic:["¿Qué acción concreta realizará el investigador para cumplir ese objetivo?","¿Cómo sabrías, al final del estudio, que el objetivo se cumplió?","¿Tus objetivos específicos siguen un orden lógico y temporal?","¿Qué pregunta de investigación responde cada objetivo específico?","Si quitas uno de los objetivos específicos, ¿podrías alcanzar el general?"],
+ reto:"Redacta un objetivo general y tres específicos para tu proyecto, cada uno con verbo en infinitivo del nivel correcto, y verifica que sean medibles.",
+ scenes:[
+ {t:"title", h:"El proyecto educativo", sub:"De la descripción del problema a los objetivos",
+  say:"En esta cápsula pasamos a la redacción. Revisaremos la estructura del proyecto educativo, las preguntas que permiten describir un problema y las características de los objetivos. Al final tendrán una herramienta para elegir el verbo correcto según lo que quieren saber."},
+ {t:"compare", h:"Estructura del documento", cols:[{h:"Páginas preliminares",items:["Portada","Índice","Resumen","Dedicatoria y agradecimiento"]},{h:"Cuerpo y cierre",items:["Contenido por capítulos","Bibliografía","Anexos"]}],
+  say:"El proyecto educativo tiene páginas preliminares: portada, índice, resumen, dedicatoria y agradecimiento. Luego el contenido, organizado por capítulos, y al cierre la bibliografía y los anexos. Sigan siempre la guía vigente de su facultad y de la Unidad de Titulación de la Universidad de Guayaquil, porque el formato institucional prevalece sobre cualquier modelo general."},
+ {t:"points", h:"Describir el problema", items:["¿Qué es? ¿Cómo es?","¿Dónde se ubica?","¿Cuáles son sus elementos?","¿Por qué es factible y viable?","¿Cuál es su situación problemática más inmediata?"],
+  say:"Para describir el problema respondan seis preguntas. ¿Qué es y cómo es? ¿Dónde se ubica? ¿Cuáles son sus elementos? ¿Por qué es factible y viable investigarlo? ¿Y cuál es su situación problemática más inmediata? Con esas respuestas se redacta el planteamiento del problema. Fíjense en la factibilidad: un problema importante que no pueden investigar por falta de acceso o de tiempo no es un buen problema para un proyecto de grado."},
+ {t:"key", h:"Los objetivos", big:"Acciones que aportan a la solución o explicación de la situación y vinculan el problema con la estrategia para resolverlo.",
+  say:"Los objetivos son las acciones que van a aportar a la solución o a la explicación de la situación que queremos lograr. Dan claridad a la finalidad de las actividades y establecen un vínculo entre la problemática identificada y la estrategia para su solución. El objetivo general es el foco del estudio, según Robson, y de él se desprenden los objetivos específicos."},
+ {t:"points", h:"Características de los objetivos", items:["Un único objetivo general","Mínimo tres específicos, en orden de importancia, lógico y temporal","Consistentes con el problema","Inician con verbo en infinitivo: -ar, -er, -ir","Realistas, precisos y medibles"],
+  say:"Los objetivos deben ser congruentes entre sí, como señala Hernández, y cumplir cinco características. Un único objetivo general. Al menos tres objetivos específicos, enumerados en orden de importancia, lógico y temporal. Consistencia con el problema. Inicio con un verbo en infinitivo, es decir terminado en ar, er o ir. Y deben ser realistas, precisos y medibles. Los objetivos específicos son pasos para alcanzar el general, no temas sueltos."},
+ {t:"check", h:"Pausa activa", q:"¿Cuál de estos objetivos está mejor redactado?", opts:["Conocer la importancia de la tecnología en la educación","Determinar el nivel de competencia digital de los docentes de bachillerato técnico de un distrito de Guayaquil mediante un cuestionario validado","Lograr que los estudiantes aprendan más","Que los docentes usen inteligencia artificial"], a:1, why:"Tiene verbo en infinitivo medible, variable, población, lugar y procedimiento. «Conocer» no es observable y las otras opciones no son acciones del investigador.",
+  say:"Pausa activa. Apliquen las cinco características para elegir."},
+ {t:"table", h:"De la pregunta al verbo", rows:[["¿Cómo es? ¿Cuántos hay?","Describir: identificar, clasificar, diagnosticar"],["¿Qué diferencia hay entre grupos?","Comparar: asociar, diferenciar"],["¿Qué elementos lo componen?","Analizar"],["¿Por qué ocurre?","Explicar"],["¿Qué pasará si…?","Predecir: prever, pronosticar"],["¿Qué características debe tener la propuesta?","Proponer: diseñar, formular"],["¿Qué cambia al aplicar el programa?","Modificar: mejorar, promover"],["¿Existe relación entre factores?","Confirmar: verificar, comprobar"],["¿Se logran los objetivos del programa?","Evaluar: valorar"]],
+  say:"Esta tabla es su herramienta principal. Si quieren saber cómo es o cuántos hay, el verbo es describir, con variantes como identificar, clasificar o diagnosticar. Si quieren saber qué diferencia hay entre grupos, comparar. Si quieren saber qué elementos lo componen, analizar. Si se preguntan por qué ocurre, explicar. Si se preguntan qué pasará, predecir. Si se preguntan qué características debe tener una propuesta, proponer o diseñar. Si se preguntan qué cambia al aplicar un programa, modificar. Si se preguntan si existe relación entre factores, confirmar. Y si se preguntan si un programa logra sus objetivos, evaluar."},
+ {t:"points", h:"Errores frecuentes", items:["Verbos no observables: conocer, saber, comprender, entender como fin","Objetivos que son actividades: aplicar una encuesta","Específicos más amplios que el general","Objetivos de cambio en estudiantes, no de investigación"],
+  say:"Revisemos los errores más frecuentes. Primero, usar verbos no observables como conocer, saber o comprender como finalidad del estudio. Segundo, confundir objetivos con actividades: aplicar una encuesta es una actividad, no un objetivo. Tercero, formular objetivos específicos más amplios que el general. Y cuarto, redactar objetivos de aprendizaje de los estudiantes en lugar de objetivos de investigación. El objetivo de un proyecto describe lo que hará el investigador para producir conocimiento."},
+ {t:"check", h:"Pausa activa", q:"Pregunta: «¿Hasta qué punto el aula virtual inclusiva diseñada está alcanzando sus objetivos?» ¿Qué verbo corresponde?", opts:["Describir","Proponer","Evaluar","Comparar"], a:2, why:"Valorar el logro de los objetivos de un programa corresponde a evaluar, en el nivel integrativo.",
+  say:"Pausa activa. Usen la tabla de la pregunta al verbo."},
+ {t:"summary", h:"Síntesis", items:["Describir el problema con seis preguntas","Un objetivo general y al menos tres específicos","Verbo en infinitivo, medible y del nivel correcto","Objetivos de investigación, no de aprendizaje ni actividades"],
+  say:"En síntesis: el problema se describe con seis preguntas; los objetivos vinculan el problema con la estrategia; hay un objetivo general y al menos tres específicos, con verbos en infinitivo, medibles y del nivel correcto. Su reto: redacten un objetivo general y tres específicos para su proyecto, y defiéndanlos ante el tutor socrático."}
+ ]
+},
+{
+ id:"s7", code:"S7", unit:2, title:"Recolección de datos: del dato a la técnica",
+ ra:"Seleccionar fuentes y técnicas de recolección coherentes con el enfoque, y explicar cómo se establece la confiabilidad de un instrumento.",
+ seeds:["¿Qué diferencia hay entre fuente primaria y secundaria?","¿Qué valor de alfa de Cronbach es aceptable?","¿Cómo codifico las respuestas de un cuestionario?"],
+ socratic:["¿Qué datos necesitas exactamente para responder tu objetivo específico número uno?","¿Esos datos ya existen en alguna fuente o tendrás que obtenerlos directamente?","¿Qué relación entre variables esperas encontrar? ¿Qué datos la pondrían a prueba?","Si aplicas el mismo instrumento dos veces a las mismas personas, ¿esperarías resultados parecidos? ¿Por qué importa?","¿Cómo convertirías una respuesta como «entre 30 y 35 años» en un dato analizable?"],
+ reto:"Para cada objetivo específico de tu proyecto, indica qué dato necesitas, de qué fuente lo obtendrás y con qué técnica.",
+ scenes:[
+ {t:"title", h:"Recolectar datos", sub:"Obtener los datos necesarios para elaborar la información del estudio",
+  say:"Con el problema, los objetivos, el marco teórico y la muestra definidos, llega el momento de recolectar datos. En esta cápsula veremos qué es un dato, qué fuentes existen, qué técnicas corresponden a cada enfoque y cómo se determina la confiabilidad de un instrumento."},
+ {t:"steps", h:"Dónde estamos en el proyecto", items:["Título, planteamiento, objetivos y justificación","Marco teórico","Hipótesis y operacionalización de variables","Diseño: población y muestra","Recolección de datos","Tratamiento y análisis de datos","Aspectos administrativos, referencias y anexos"],
+  say:"Ubiquémonos en la ruta del proyecto. Después del título, el planteamiento, los objetivos y la justificación, viene el marco teórico. Luego, las hipótesis y la operacionalización de variables. Después, el diseño de investigación con su población y muestra. Aquí estamos: la recolección de datos. Le siguen el tratamiento y análisis de datos, y los aspectos administrativos, referencias y anexos. Cada etapa depende de la anterior: no se diseña un instrumento sin variables operacionalizadas."},
+ {t:"key", h:"Dato", big:"Del latín datum: «lo que se da». Es el antecedente necesario para llegar al conocimiento de un objeto o sujeto.",
+  say:"La palabra dato proviene del latín datum, que significa lo que se da. Un dato es el antecedente necesario para llegar al conocimiento de un objeto o de un sujeto. La investigación requiere información cuantitativa, que mide variables, analiza las mediciones y establece conclusiones respecto a las hipótesis; e información cualitativa, que pone el énfasis en comprender el significado de lo estudiado y da profundidad a los datos al contextualizarlos."},
+ {t:"compare", h:"Fuentes de datos", cols:[{h:"Primarias",items:["El investigador recoge los datos directamente","Fuentes empíricas","Ej.: encuesta a estudiantes"]},{h:"Secundarias",items:["Datos obtenidos de terceras fuentes","Documentales y estadísticas","Ej.: registros de matrícula, datos abiertos del Ministerio de Educación"]}],
+  say:"La recopilación de datos puede hacerse desde dos tipos de fuentes. En las fuentes primarias, el investigador recoge los datos directamente de quienes son su objeto de investigación; son fuentes empíricas, como una encuesta aplicada a estudiantes. En las fuentes secundarias, los datos se obtienen a través de terceros; son fuentes documentales o estadísticas, como los registros de matrícula de una institución o los datos abiertos del Ministerio de Educación. Muchos proyectos combinan ambas."},
+ {t:"check", h:"Pausa activa", q:"Un estudiante analiza las calificaciones del sistema académico de su colegio de los últimos tres años. ¿Qué tipo de fuente usa?", opts:["Primaria empírica","Secundaria estadística o documental","Primaria experimental","No es una fuente de datos"], a:1, why:"Los datos ya existían y fueron registrados por terceros: es una fuente secundaria.",
+  say:"Pausa activa. Pregúntense quién produjo esos datos."},
+ {t:"table", h:"Tres preguntas antes de recolectar", rows:[["¿Qué relaciones se han establecido entre las variables?","Hipótesis"],["¿Qué datos formarán el cuerpo del estudio?","Operacionalización de variables"],["¿Qué datos se someterán a análisis?","Plan de análisis"]],
+  say:"Antes de definir la recolección es útil responder tres preguntas. ¿Qué relaciones se han establecido entre las variables? La respuesta está en las hipótesis. ¿Qué datos formarán el cuerpo del estudio? La respuesta está en la operacionalización de variables. ¿Qué datos serán sometidos a medidas de análisis? La respuesta está en el plan de análisis. Si recolectan datos que no aparecen en ninguna de estas tres respuestas, sobran; si falta alguno, el estudio quedará incompleto."},
+ {t:"compare", h:"Técnicas según el enfoque", cols:[{h:"Cuantitativas",items:["Censo: a toda la población","Encuesta: a la muestra","Instrumento: el cuestionario"]},{h:"Cualitativas",items:["Grupos focales","Entrevistas en profundidad","Observación participante"]}],
+  say:"Las técnicas de recolección se corresponden con el enfoque. En el enfoque cuantitativo están el censo, que se aplica a toda la población, y la encuesta, que se aplica a la muestra; en ambos casos el instrumento es el cuestionario. En el enfoque cualitativo están los grupos focales, las entrevistas en profundidad y la observación participante. En la siguiente cápsula estudiaremos cada técnica y su instrumento con detalle."},
+ {t:"key", h:"Confiabilidad: alfa de Cronbach", big:"Mide la consistencia interna de un instrumento: si sus ítems miden de manera coherente el mismo constructo.", note:"La diapositiva indica que valores mayores a 0,50 son satisfactorios; la literatura metodológica suele exigir α ≥ 0,70 para investigación.",
+  say:"Un instrumento debe ser confiable. Para determinar su confiabilidad existen pruebas estadísticas, como el coeficiente alfa de Cronbach, que mide la consistencia interna: si los ítems de una escala miden de forma coherente el mismo constructo. Una precisión importante: en las diapositivas se indica que coeficientes mayores a cero coma cincuenta pueden considerarse satisfactorios. Sin embargo, la literatura metodológica suele considerar aceptable un alfa de cero coma setenta o más, y por debajo de cero coma sesenta se recomienda revisar los ítems. En su proyecto, reporten el valor y citen el criterio que usan. El alfa se calcula con los datos de una prueba piloto."},
+ {t:"table", h:"Codificar para analizar", rows:[["Edad","(1) 25–30 · (2) 30–35 · (3) 35–40 · (4) 40–45 · (5) 45–50 · (6) más de 50"],["Sexo","Femenino (1) · Masculino (2)"],["Universidad","Pública (1) · Privada (2)"],["Grado académico","Bachiller (1) · Magíster (2) · Doctor (3)"]], note:"Cada fila de la matriz es una unidad de análisis; cada columna, una variable.",
+  say:"Finalmente, los datos se codifican para analizarlos. En el ejemplo de clase, cada categoría recibe un código numérico: la edad en seis rangos, el sexo con uno y dos, el tipo de universidad con uno y dos, y el grado académico con uno, dos y tres. Luego se construye una matriz de datos en la que cada fila es una unidad de análisis y cada columna una variable. Un detalle de rigor: los rangos de edad deben ser mutuamente excluyentes. Si un rango termina en treinta y el siguiente empieza en treinta, una persona de treinta años no sabrá dónde ubicarse. Lo correcto es de veinticinco a treinta, y de treinta y uno a treinta y cinco."},
+ {t:"summary", h:"Síntesis", items:["Dato: el antecedente necesario para conocer","Fuentes primarias y secundarias","Hipótesis, operacionalización y plan de análisis guían la recolección","Confiabilidad con alfa de Cronbach y codificación en una matriz"],
+  say:"En síntesis: el dato es el antecedente necesario para conocer; hay fuentes primarias y secundarias; tres preguntas guían la recolección; las técnicas dependen del enfoque; y la confiabilidad se establece, entre otras pruebas, con el alfa de Cronbach. Su reto: para cada objetivo específico de su proyecto, indiquen qué dato necesitan, de qué fuente lo obtendrán y con qué técnica. Revisen esa matriz con el tutor socrático."}
+ ]
+},
+{
+ id:"s8", code:"S8", unit:2, title:"Técnicas e instrumentos: observación, entrevista y encuesta",
+ ra:"Diferenciar técnica e instrumento y diseñar preguntas de cuestionario y guías de entrevista u observación válidas y confiables.",
+ seeds:["¿Cuál es la diferencia entre técnica e instrumento?","Revisa conmigo una pregunta de mi cuestionario","¿Cuándo uso entrevista y cuándo encuesta?"],
+ socratic:["¿Qué información necesitas obtener y de quién?","¿Necesitas respuestas comparables entre muchas personas o profundidad en pocas?","Lee tu pregunta: ¿pregunta una sola cosa o dos a la vez?","¿Tu pregunta sugiere cuál es la respuesta «correcta»?","¿Cómo demostrarías que tu instrumento mide lo que dice medir?"],
+ reto:"Elige una variable de tu proyecto y redacta tres preguntas cerradas y una abierta; revisa que cada una mida un solo indicador.",
+ scenes:[
+ {t:"title", h:"Técnicas e instrumentos", sub:"Observación, entrevista, encuesta y cuestionario",
+  say:"En esta cápsula pasamos de la decisión al diseño. Veremos la diferencia entre técnica e instrumento, y estudiaremos tres técnicas centrales en la investigación educativa: la observación, la entrevista y la encuesta, con sus instrumentos. Terminaremos con las características de una buena pregunta."},
+ {t:"compare", h:"Técnica e instrumento", cols:[{h:"Técnica",items:["Procedimiento para obtener y evaluar evidencias","Debe ser válida y confiable","Ej.: la encuesta"]},{h:"Instrumento",items:["Recurso para acercarse al fenómeno y extraer información","Su naturaleza depende del tipo de investigación","Ej.: el cuestionario"]}],
+  say:"Una técnica es un procedimiento especial para obtener y evaluar las evidencias necesarias, suficientes y competentes que permitan formar un juicio profesional y objetivo. Las técnicas deben ser válidas y confiables. Un instrumento, en cambio, es cualquier recurso del que se vale el investigador para acercarse a los fenómenos y extraer información. La encuesta es una técnica; el cuestionario es su instrumento. La entrevista es una técnica; la guía de entrevista es su instrumento."},
+ {t:"points", h:"¿Qué se recopila?", items:["Información relacionada directamente con el problema","Datos para verificar las variables y la hipótesis","Según un plan detallado de procedimientos","El instrumento depende del tipo de investigación"],
+  say:"¿Qué se recopila? Cualquier información referente al tema que esté directamente relacionada con el problema planteado, con la verificación de las variables y con la hipótesis formulada. La recolección implica elaborar un plan detallado de procedimientos que conduzcan a reunir datos con un propósito específico. Y la naturaleza del instrumento dependerá del tipo de investigación."},
+ {t:"compare", h:"La observación", cols:[{h:"Definición",items:["Acumula y sistematiza información sobre un hecho","El investigador registra lo observado","No interroga a los involucrados"]},{h:"Tipos",items:["Estructurada / no estructurada","Participante / no participante","Individual / colectiva","De campo / de laboratorio"]}], note:"Instrumentos: lista de cotejo, escala de estimación, registro anecdótico, diario de campo.",
+  say:"La observación es una técnica que permite acumular y sistematizar información sobre un hecho. El investigador registra lo observado, pero no interroga a los individuos involucrados. Se clasifica de varias maneras. Según su estructura, puede ser estructurada o no estructurada. Según el papel del observador, participante o no participante. Según el número de observadores, individual o colectiva. Y según el lugar, de campo o de laboratorio. Sus instrumentos más comunes son la lista de cotejo, la escala de estimación, el registro anecdótico y el diario de campo. Observar una clase con una lista de cotejo sobre el uso de recursos digitales es un ejemplo de observación estructurada no participante."},
+ {t:"check", h:"Pausa activa", q:"Un docente investigador registra, desde dentro de su propia clase, cómo sus estudiantes usan un chatbot durante las tareas. ¿Qué tipo de observación es?", opts:["No participante","Participante","De laboratorio","Colectiva estructurada"], a:1, why:"El observador forma parte del grupo y de la situación que estudia: observación participante.",
+  say:"Pausa activa. Identifiquen el papel del observador."},
+ {t:"compare", h:"La entrevista", cols:[{h:"Estructurada",items:["Listado fijo de preguntas","Orden y redacción invariables","Preguntas cerradas: ¿usa usted IA? Sí / No"]},{h:"No estructurada",items:["Preguntas abiertas","El informante responde con sus palabras","Mayor variedad y profundidad"]}], note:"Componentes: entrevistador, que conduce y decide; entrevistado, que aporta su experiencia.",
+  say:"La entrevista es una técnica orientada a establecer contacto directo con las personas que se consideran fuente de información. Busca obtener información más espontánea y abierta, y permite profundizar en lo que interesa al estudio. Tiene dos componentes: el entrevistador, que toma la iniciativa, plantea preguntas sobre cada tema y decide cuándo un tema cumplió su objetivo; y el entrevistado, que aporta información sobre sí mismo o sobre su experiencia. La entrevista estructurada sigue un listado fijo de preguntas con orden y redacción invariables, normalmente cerradas. La no estructurada usa preguntas abiertas, en las que el informante responde con sus propias palabras. Entre ambas está la semiestructurada, muy usada en educación: una guía de temas con libertad para repreguntar."},
+ {t:"compare", h:"La encuesta y el cuestionario", cols:[{h:"Encuesta",items:["Información mediante un cuestionario","Preguntas sobre una o más variables","Autoadministrada o asistida"]},{h:"Cuestionario",items:["Presentación e instrucciones","Datos generales","Preguntas por variable y dimensión","Agradecimiento"]}],
+  say:"La encuesta es una técnica que obtiene información mediante un cuestionario, es decir, un conjunto de preguntas sobre una o más variables. Puede ser autoadministrada, cuando la persona responde sola, por ejemplo en un formulario en línea; o asistida, cuando un encuestador lee las preguntas. Un cuestionario bien construido tiene una presentación con el propósito y el consentimiento, instrucciones, datos generales, las preguntas organizadas por variable y dimensión, y un agradecimiento."},
+ {t:"points", h:"Características de una buena pregunta", items:["Clara y en el lenguaje del encuestado","Una sola idea por pregunta","Neutral: no induce la respuesta","Alternativas exhaustivas y excluyentes","Vinculada a un indicador de la operacionalización"],
+  say:"¿Qué hace buena a una pregunta? Primero, es clara y usa el lenguaje de quien responde. Segundo, contiene una sola idea; una pregunta como: ¿el aula virtual es útil y fácil de usar? mezcla dos indicadores. Tercero, es neutral y no induce la respuesta. Cuarto, sus alternativas son exhaustivas y mutuamente excluyentes. Y quinto, está vinculada a un indicador de la operacionalización. Finalmente, recuerden que el instrumento debe validarse, por ejemplo mediante juicio de expertos, y someterse a una prueba piloto antes de aplicarse."},
+ {t:"check", h:"Pausa activa", q:"¿Cuál es el problema de la pregunta: «¿No cree usted que las clases con IA son más motivadoras y eficaces?»", opts:["Es abierta","Induce la respuesta y mezcla dos ideas","Es demasiado corta","No tiene problema"], a:1, why:"La forma negativa sugiere la respuesta esperada y une dos indicadores distintos: motivación y eficacia.",
+  say:"Pausa activa. Apliquen las características de una buena pregunta."},
+ {t:"summary", h:"Síntesis", items:["Técnica es el procedimiento; instrumento, el recurso","Observación: registrar sin interrogar","Entrevista: estructurada, semiestructurada o no estructurada","Encuesta con cuestionario: preguntas claras, neutrales y de una sola idea"],
+  say:"En síntesis: la técnica es el procedimiento y el instrumento es el recurso. La observación registra sin interrogar; la entrevista establece contacto directo y puede ser estructurada, semiestructurada o no estructurada; y la encuesta usa un cuestionario cuyas preguntas deben ser claras, neutrales y de una sola idea. Su reto: elijan una variable de su proyecto y redacten tres preguntas cerradas y una abierta. Pídanle al tutor socrático que les ayude a encontrar sus debilidades."}
+ ]
+},
+{
+ id:"s9", code:"S9", unit:3, title:"Redacción científica y el artículo IMRyD",
+ ra:"Reconocer la estructura del artículo científico y aplicar las reglas de la redacción científica para comunicar resultados de investigación.",
+ seeds:["¿Qué va en la discusión y qué en los resultados?","¿Cómo elijo una revista para publicar?","¿Puedo usar IA para redactar mi artículo?"],
+ socratic:["¿Cuál es el único propósito de un texto científico? ¿Cómo cambia eso tu forma de escribir?","Si un lector solo lee tu resumen, ¿qué debería saber?","¿Qué diferencia hay entre describir un resultado e interpretarlo?","¿Cómo comprobarías que una revista es confiable antes de enviarle tu manuscrito?","Si usaste IA en algún momento, ¿cómo lo declararías con transparencia?"],
+ reto:"Redacta el título y un resumen de 150 palabras de tu proyecto con la estructura IMRyD: problema, método, resultado esperado e implicación.",
+ scenes:[
+ {t:"title", h:"Comunicar un resultado", sub:"El proceso de redacción científica",
+  say:"Llegamos a la última cápsula. Una investigación que no se comunica no existe para la comunidad científica. Veremos en qué se diferencia la redacción científica de la literaria, qué es un artículo científico, cómo se organiza con la estructura IMRyD y dónde buscar y publicar."},
+ {t:"compare", h:"Dos formas de escribir", cols:[{h:"Redacción literaria",items:["Entretiene, divierte, educa, conmueve","Metáforas y sentido figurado","Vocabulario florido"]},{h:"Redacción científica",items:["Un solo propósito: informar un resultado","Claridad y concisión","Precisión: cada término dice una sola cosa"]}],
+  say:"La redacción literaria entretiene, divierte, educa o entristece, y para ello usa metáforas, sentido figurado y un vocabulario florido. La redacción científica tiene un solo propósito: informar el resultado de una investigación. Por eso se caracteriza por la claridad, la concisión y la precisión. En un artículo, cada término debe significar una sola cosa, y una idea compleja se expresa con frases simples."},
+ {t:"points", h:"Tener en claro", items:["¿Qué es un artículo científico?","¿Cómo se organiza?","¿Cuáles son sus reglas?","¿Cuál es su estructura?"],
+  say:"Antes de escribir, tengan claras cuatro preguntas. ¿Qué es un artículo científico? ¿Cómo se organiza? ¿Cuáles son sus reglas? ¿Y cuál es su estructura? Las responderemos en orden."},
+ {t:"key", h:"Artículo científico", big:"«Un informe escrito y publicado que describe resultados originales de investigación», escrito y publicado de cierta forma.", note:"Robert Day. Estructura: IMRyD.",
+  say:"Según Robert Day, un artículo científico es un informe escrito y publicado que describe resultados originales de investigación, y que se escribe y publica de cierta forma. Dos palabras son clave: originales, porque debe aportar algo nuevo; y cierta forma, porque sigue convenciones que la comunidad comparte. El texto se caracteriza por la claridad y la concisión, y su estructura es el formato IMRyD: introducción, métodos, resultados y discusión."},
+ {t:"steps", h:"Estructura IMRyD", items:["Introducción: problema, antecedentes, vacío y objetivo","Métodos: diseño, participantes, instrumentos y análisis","Resultados: lo que se encontró, con tablas y figuras","Discusión: qué significa y cómo dialoga con otros estudios"],
+  say:"Veamos cada parte. La introducción presenta el problema, los antecedentes, el vacío de conocimiento y el objetivo del estudio. Los métodos describen el diseño, los participantes, los instrumentos y el análisis con detalle suficiente para que otro investigador pueda replicar el estudio. Los resultados informan lo que se encontró, apoyándose en tablas y figuras, sin interpretar. Y la discusión interpreta: qué significan los resultados, cómo dialogan con otros estudios, qué limitaciones tiene el trabajo y qué implicaciones abre."},
+ {t:"check", h:"Pausa activa", q:"«Estos hallazgos coinciden con Pérez (2022) y sugieren que la retroalimentación inmediata explica la mejora.» ¿En qué sección va?", opts:["Introducción","Métodos","Resultados","Discusión"], a:3, why:"Interpreta el resultado y lo contrasta con otro estudio: es discusión.",
+  say:"Pausa activa. Distingan entre informar un resultado e interpretarlo."},
+ {t:"compare", h:"Partes del artículo", cols:[{h:"Preliminares",items:["Título","Autores y afiliación","Resumen y palabras clave","Abstract"]},{h:"Cuerpo",items:["Introducción","Métodos","Resultados","Discusión y conclusión"]},{h:"Finales",items:["Agradecimientos","Referencias","Apéndices o anexos"]}],
+  say:"Una visión más completa organiza el artículo en tres bloques. Las partes preliminares: título, autores con su afiliación institucional, resumen, palabras clave y abstract. Las partes del cuerpo: introducción, métodos, resultados, discusión y conclusión. Y las partes finales: agradecimientos, referencias y apéndices. El resumen merece atención especial: muchos lectores solo leerán esa parte, así que debe contener el problema, el método, los resultados principales y la conclusión."},
+ {t:"table", h:"Dónde buscar y publicar", rows:[["SCImago Journal Rank","Cuartiles y área de las revistas"],["ScienceDirect, Springer Link","Artículos de revistas indexadas"],["SciELO, Redalyc, Latindex","Revistas iberoamericanas de acceso abierto"],["EasyChair","Convocatorias a congresos (CFP)"],["Normas para autores","Cada revista publica su formato de envío"]],
+  say:"¿Dónde buscar y publicar? SCImago Journal Rank permite consultar el área y el cuartil de las revistas. ScienceDirect y Springer Link reúnen artículos de revistas indexadas. SciELO, Redalyc y Latindex concentran revistas iberoamericanas de acceso abierto, muy pertinentes para la investigación educativa ecuatoriana. EasyChair permite encontrar convocatorias a congresos. Y antes de enviar un manuscrito, lean las normas para autores de la revista, porque cada una define su formato. Usen siempre fuentes legales de acceso: repositorios institucionales, acceso abierto y la biblioteca de la universidad."},
+ {t:"points", h:"Integridad en la redacción", items:["Citar toda idea ajena; el plagio invalida el trabajo","Verificar cada referencia en su fuente original","Declarar el uso de herramientas de IA según la política de la revista","La IA no puede figurar como autora"],
+  say:"Cerremos con integridad. Toda idea ajena se cita; el plagio invalida el trabajo. Cada referencia se verifica en su fuente original, porque las herramientas de inteligencia artificial pueden generar citas que no existen. Si usan inteligencia artificial para revisar el estilo o traducir, declárenlo según la política de la revista; la mayoría de editoriales exige esa declaración y no acepta a la inteligencia artificial como autora, porque no puede asumir responsabilidad por el contenido."},
+ {t:"summary", h:"Síntesis", items:["La redacción científica informa: claridad, concisión, precisión","Artículo: resultados originales, escritos de cierta forma","IMRyD: introducción, métodos, resultados y discusión","Publicar con integridad y transparencia"],
+  say:"En síntesis: la redacción científica tiene un solo propósito, informar resultados, y lo hace con claridad, concisión y precisión. El artículo científico describe resultados originales con la estructura IMRyD. Y publicar exige integridad y transparencia. Su reto final: redacten el título y un resumen de ciento cincuenta palabras de su proyecto con la lógica IMRyD. Llévenlo al tutor socrático para pulirlo. Ha sido un gusto acompañarles en esta ruta."}
+ ]
+}
+];
+
+const EXTRA = {
+ s1:{h:"Caso aplicado", scene:"En un colegio fiscal técnico de Guayaquil, un docente afirma: «Desde que mis estudiantes usan ChatGPT, piensan menos». Lo ha comentado en tres reuniones de área y otros docentes ya lo repiten.", items:["¿Qué tipo de conocimiento expresa la afirmación?","¿Qué tendría que medirse para ponerla a prueba?","¿Qué otra explicación podría producir lo mismo?"],
+  say:"Analicemos un caso. En un colegio fiscal técnico de Guayaquil, un docente afirma: desde que mis estudiantes usan ChatGPT, piensan menos. Lo ha comentado en tres reuniones de área y otros docentes ya lo repiten. Fíjense en lo que ocurre: una observación empírica, repetida por varias personas, empieza a funcionar como si fuera conocimiento científico. Pero la repetición no es evidencia. Para convertirla en conocimiento científico habría que definir qué significa pensar menos, por ejemplo con indicadores de pensamiento crítico; medirlo antes y después, o en grupos que usan y no usan la herramienta; y considerar explicaciones alternativas, como un cambio en el tipo de tareas o en la carga académica. Ese paso, de la afirmación a la pregunta investigable, es el que ustedes practicarán en el reto."},
+ s2:{h:"Caso aplicado", scene:"Una tesista quiere estudiar «la percepción ética del uso de IA en estudiantes universitarios». Propone solo un cuestionario Likert a 250 estudiantes y concluir sobre «cómo viven el dilema ético».", items:["¿El enfoque responde a toda la pregunta?","¿Qué parte exige significados y no números?","¿Qué modelo sería más coherente?"],
+  say:"Veamos otro caso. Una tesista quiere estudiar la percepción ética del uso de inteligencia artificial en estudiantes universitarios. Propone aplicar solo un cuestionario con escala Likert a doscientos cincuenta estudiantes, y en sus conclusiones quiere explicar cómo viven el dilema ético. Hay una incoherencia. El cuestionario puede medir el grado de acuerdo con ciertas afirmaciones, es decir, la parte cuantitativa. Pero cómo viven el dilema es una pregunta por significados, que exige entrevistas o grupos focales. Tiene dos caminos: reducir la pregunta a lo que el cuestionario puede responder, o adoptar un modelo más cuantitativo con un componente cualitativo. Lo que no puede hacer es concluir algo que su técnica no permite observar."},
+ s3a:{h:"Caso aplicado", scene:"Título propuesto: «Propuesta de gamificación para mejorar el rendimiento en Programación». Objetivo general: «Describir el rendimiento de los estudiantes de 2.º BGU técnico».", items:["¿Qué tipo de investigación anuncia el título?","¿Qué tipo anuncia el objetivo?","¿Cómo se alinean?"],
+  say:"Revisemos un caso real de aula. Un estudiante propone el título: propuesta de gamificación para mejorar el rendimiento en Programación. Pero su objetivo general dice: describir el rendimiento de los estudiantes de segundo de bachillerato técnico. El título anuncia una investigación proyectiva, porque habla de una propuesta. El objetivo anuncia una investigación descriptiva, de nivel perceptual. Para alinearlos tiene dos opciones. Si quiere diseñar la propuesta, el objetivo general debe decir diseñar, y la descripción del rendimiento pasa a ser un objetivo específico, el diagnóstico. Si quiere comprobar que la gamificación mejora el rendimiento, necesita aplicarla y medir: eso ya es una investigación de nivel integrativo, con verbos como modificar o confirmar."},
+ s3b:{h:"Caso aplicado", scene:"Una investigadora quiere generalizar a los 1 800 estudiantes de una unidad educativa. Envía un formulario por WhatsApp y responden 410, casi todos de la jornada matutina.", items:["¿La muestra es adecuada en tamaño?","¿Es representativa?","¿Qué muestreo hubiera corregido el sesgo?"],
+  say:"Apliquemos lo aprendido. Una investigadora quiere generalizar sus resultados a los mil ochocientos estudiantes de una unidad educativa. Envía un formulario por WhatsApp y responden cuatrocientos diez, casi todos de la jornada matutina. ¿El tamaño es adecuado? Con la fórmula, para mil ochocientos estudiantes se necesitan unos trescientos diecisiete, así que el tamaño alcanza. ¿Es representativa? No. Es un muestreo voluntario y la jornada vespertina quedó subrepresentada. Un muestreo estratificado por jornada, con selección aleatoria desde la nómina, habría corregido el problema. La lección es clara: un tamaño grande no compensa una mala selección."},
+ s4:{h:"Caso aplicado", scene:"Un marco teórico sobre «aulas virtuales inclusivas» tiene 18 páginas, 35 citas de sitios web sin autor, ningún estudio posterior a 2015 y no menciona la normativa ecuatoriana.", items:["¿Qué funciones del marco teórico no cumple?","¿Qué fuentes deberían reemplazar a las actuales?","¿Qué norma ecuatoriana sería pertinente?"],
+  say:"Evaluemos un caso. Un marco teórico sobre aulas virtuales inclusivas tiene dieciocho páginas, treinta y cinco citas de sitios web sin autor, ningún estudio posterior a dos mil quince y no menciona la normativa ecuatoriana. Su extensión no garantiza su calidad. No previene errores, porque desconoce los estudios recientes. No orienta el estudio, porque sus fuentes no son verificables. Y no ofrece un marco de referencia actual para interpretar resultados. Debería reemplazar las páginas sin autor por artículos revisados por pares de los últimos años, organizar las teorías por variable, y en el marco legal recuperar las normas sobre inclusión y educación, como la Constitución y la Ley Orgánica de Educación Intercultural, citando los artículos pertinentes."},
+ s5:{h:"Caso aplicado", scene:"Pregunta: «¿Qué factores influyen en la elección de carrera?». Objetivo general: «Diseñar un programa de orientación vocacional». Específicos: describir, comparar y diagnosticar.", items:["¿El objetivo general responde a la pregunta?","¿Los específicos conducen al general?","¿Qué cambiarías?"],
+  say:"Pongamos a prueba la coherencia con un caso. La pregunta es: ¿qué factores influyen en la elección de carrera? El objetivo general es: diseñar un programa de orientación vocacional. Y los específicos son describir, comparar y diagnosticar. Hay una ruptura. La pregunta es explicativa, porque busca factores que influyen; el objetivo general es proyectivo, porque busca diseñar. Además, ninguno de los específicos produce el diseño del programa. Hay dos caminos: cambiar la pregunta por una proyectiva, del tipo qué características debe tener un programa de orientación, y agregar un específico que diseñe; o mantener la pregunta y cambiar el general a determinar los factores, como en el caso original."},
+ s6:{h:"Caso aplicado", scene:"Objetivo general: «Analizar el uso de recursos digitales en docentes de un distrito». Específicos: 1) Aplicar una encuesta. 2) Mejorar las clases con IA. 3) Conocer la opinión de los estudiantes.", items:["¿Cuál es una actividad y no un objetivo?","¿Cuál excede al general?","¿Cuál usa un verbo no medible?"],
+  say:"Corrijamos un caso. El objetivo general dice: analizar el uso de recursos digitales en docentes de un distrito. Los específicos dicen: uno, aplicar una encuesta; dos, mejorar las clases con inteligencia artificial; tres, conocer la opinión de los estudiantes. El primero es una actividad, no un objetivo. El segundo excede al general, porque busca modificar una práctica cuando el general solo pretende analizarla. Y el tercero usa un verbo no medible e incorpora una población distinta. Una versión coherente sería: identificar los recursos digitales que usan los docentes; caracterizar la frecuencia y finalidad de su uso; y relacionar el uso con la formación recibida en didáctica digital."},
+ s7:{h:"Caso aplicado", scene:"Objetivo específico: «Determinar la relación entre el tiempo de uso de la plataforma Moodle y la calificación final». El estudiante propone solo entrevistas a 5 docentes.", items:["¿Qué datos exige el objetivo?","¿Qué fuentes los contienen?","¿Qué técnica sería coherente?"],
+  say:"Analicemos la coherencia entre objetivo y técnica. El objetivo específico es determinar la relación entre el tiempo de uso de la plataforma Moodle y la calificación final. El estudiante propone entrevistar a cinco docentes. Pero el objetivo exige dos datos numéricos por cada estudiante: el tiempo de uso y la calificación. Ambos existen en fuentes secundarias: los registros de actividad de la plataforma y el sistema de calificaciones, con la autorización correspondiente y el resguardo de la confidencialidad. La técnica coherente es el análisis documental de registros, seguido de un análisis de correlación. Las entrevistas a docentes podrían complementar la interpretación, pero no responden por sí solas a este objetivo."},
+ s8:{h:"Caso aplicado", scene:"Cuestionario sobre competencia digital: «¿Usa usted frecuentemente y con eficacia las herramientas digitales y la IA en clase?» Opciones: Siempre / A veces.", items:["¿Cuántas ideas mezcla la pregunta?","¿Son exhaustivas las alternativas?","¿Cómo la reescribirías?"],
+  say:"Revisemos una pregunta real. ¿Usa usted frecuentemente y con eficacia las herramientas digitales y la inteligencia artificial en clase? Opciones: siempre, a veces. La pregunta mezcla cuatro ideas: frecuencia, eficacia, herramientas digitales e inteligencia artificial. Quien use mucho las herramientas digitales pero nunca la inteligencia artificial no sabrá qué responder. Además, las alternativas no son exhaustivas, porque falta la opción nunca, y no tienen un punto de referencia temporal. Una versión mejor separa los indicadores: ¿con qué frecuencia usa herramientas de inteligencia artificial para planificar sus clases?, con una escala de cinco puntos que vaya de nunca a siempre, y una pregunta distinta para la eficacia percibida."},
+ s9:{h:"Caso aplicado", scene:"Resumen enviado: «La tecnología es muy importante hoy en día. En este trabajo hablaremos de la IA, que es un tema fascinante, y daremos algunas conclusiones interesantes.»", items:["¿Qué partes de IMRyD faltan?","¿Qué expresiones son literarias?","¿Qué datos debería incluir?"],
+  say:"Evaluemos un resumen real. Dice: la tecnología es muy importante hoy en día. En este trabajo hablaremos de la inteligencia artificial, que es un tema fascinante, y daremos algunas conclusiones interesantes. No informa el problema específico, ni el método, ni los participantes, ni los resultados, ni la conclusión. Además usa expresiones valorativas propias de la redacción literaria, como fascinante o interesantes. Un resumen científico diría, por ejemplo: el estudio analizó la relación entre el uso de inteligencia artificial generativa y el pensamiento crítico en ciento ochenta estudiantes de bachillerato técnico de Guayaquil, mediante un diseño correlacional; y luego informaría el resultado principal con su dato y la implicación para la práctica docente."}
+};
+for (const c of CAPS) {
+  const ex = EXTRA[c.id];
+  const i = c.scenes.length - 1;
+  c.scenes.splice(i, 0,
+    {t:"case", h:ex.h, scene:ex.scene, items:ex.items, say:ex.say},
+    {t:"reflect", h:"Un minuto para pensar", q:c.socratic[1], secs:60, say:"Ahora, un minuto de reflexión. Lean la pregunta en pantalla y escriban su respuesta con sus propias palabras. No busquen la respuesta correcta: busquen su mejor argumento. Podrán llevar lo que escriban al tutor socrático."}
+  );
+}
+
+const VIDEOS = {"s1": {"src": "videos/s1.mp4", "dur": "9:26 min", "clase": "Definición del conocimiento", "tramo": "minutos 0:55–7:20 y 11:30–14:14", "nota": "Concepto, origen y mapa de los tipos de conocimiento."}, "s2": {"src": "videos/s2.mp4", "dur": "10:17 min", "clase": "Tipos y niveles", "tramo": "minutos 7:41–17:44", "nota": "Niveles de abstracción, niveles de la investigación, modelos y enfoques."}, "s3a": {"src": "videos/s3a.mp4", "dur": "12:07 min", "clase": "Población y muestra", "tramo": "minutos 19:49–31:43", "nota": "Recorrido por los tipos de investigación, de la descriptiva a la evaluativa."}, "s3b": {"src": "videos/s3b.mp4", "dur": "8:48 min", "clase": "Marco teórico y estado del arte", "tramo": "minutos 16:13–24:48", "nota": "Niveles de los objetivos, población, muestra y unidad de análisis."}, "s4": {"src": "videos/s4.mp4", "dur": "9:45 min", "clase": "Marco teórico y estado del arte", "tramo": "minutos 2:35–12:08", "nota": "El proceso cualitativo y cuantitativo con la literatura existente como eje del marco de referencia."}, "s6": {"src": "videos/s6.mp4", "dur": "8:07 min", "clase": "Cronograma y matriz del proyecto", "tramo": "minutos 4:03–11:56", "nota": "Taller práctico: cronograma de actividades y matriz de antecedentes del proyecto."}, "s7": {"src": "videos/s7.mp4", "dur": "10:23 min", "clase": "Proceso de investigación (Hernández Sampieri)", "tramo": "minutos 3:23–13:33", "nota": "El proceso completo de investigación: exploración, diseño y ejecución, donde se ubica la recolección de datos."}, "s9": {"src": "videos/s9.mp4", "dur": "10:29 min", "clase": "Estructura IMRD", "tramo": "minutos 18:57–29:12", "nota": "Estructura de los reportes académicos y no académicos; la lógica IMRyD."}};
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const WPM=150;
+const UNITS={1:"Diseño metodológico y muestreo",2:"Marco teórico, proyecto y datos",3:"Informe y redacción científica"};
+const BADGE={check:"Pausa activa",case:"Caso",reflect:"Reflexión",summary:"Reto"};
+
+// precompute
+CAPS.forEach(c=>{let acc=0;c.scenes.forEach(s=>{s._s=s.say.split(/(?<=[.!?…])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9«])/);s._w=s._s.map(x=>x.split(/\s+/).length);s._words=s._w.reduce((a,b)=>a+b,0);s._start=acc;acc+=s._words;});c._words=acc;
+  const checks=c.scenes.filter(s=>s.t==="check").length;c._min=Math.round(acc/140+checks*0.5+1+1);});
+
+const prefs=Object.assign({rate:1,voice:true,subs:true,voiceURI:""},LS.get("mic2-prefs",{}));
+let done=LS.get("mic2-done",{});
+const st={ci:0,sc:0,se:0,playing:false,tok:0,timer:null,safety:null,cd:null,started:false,answers:{}};
+const synthOK=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+let voice=null;
+const cap=()=>CAPS[st.ci], scn=()=>cap().scenes[st.sc];
+const fmt=w=>{const s=Math.round(w*60/(WPM*prefs.rate));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+/* ---------- ruta ---------- */
+function renderRuta(){
+  const r=$("#ruta");r.innerHTML="";
+  [1,2,3].forEach(u=>{
+    const g=document.createElement("div");g.className="unit";
+    g.innerHTML=`<div class="unit-lbl"><span>U${u}</span>${esc(UNITS[u])}</div><div class="cards"></div>`;
+    const cards=g.querySelector(".cards");
+    CAPS.forEach((c,i)=>{if(c.unit!==u)return;
+      const b=document.createElement("button");b.type="button";b.className="card";b.setAttribute("aria-current",i===st.ci?"true":"false");
+      b.innerHTML=`<span class="c-code"><span>${c.code}</span>${VIDEOS[c.id]?'<span class="vid">▶ video</span>':""}</span><span class="c-t">${esc(c.title)}</span><span class="c-m"><span>≈${c._min} min</span>${done[c.id]?'<span class="done">✓ Completada</span>':"<span>Pendiente</span>"}</span>`;
+      b.onclick=()=>loadCap(i,true);cards.appendChild(b);});
+    r.appendChild(g);});
+  const n=CAPS.filter(c=>done[c.id]).length;$("#progNum").textContent=n;$("#progTot").textContent=CAPS.length;$("#progBar").style.width=(n/CAPS.length*100)+"%";
+}
+
+/* ---------- scene renderers ---------- */
+function li(arr,cls="rv"){return arr.map(x=>`<li class="${cls}">${esc(x)}</li>`).join("")}
+function sceneHTML(c,s,i){
+  const k=`<p class="kick">${esc(c.code)} · ${esc(BADGE[s.t]||"Cápsula")}</p>`;
+  switch(s.t){
+  case "title": return `<div class="sc-title" style="display:flex;flex-direction:column;gap:2cqi"><p class="kick">${esc(c.code)} · Unidad ${c.unit} · ${esc(UNITS[c.unit])}</p><h3>${esc(s.h)}</h3><p class="sub">${esc(s.sub)}</p><p class="ra"><span>Al terminar podrás</span>${esc(c.ra)}</p></div>`;
+  case "key": return `<div class="sc-key" style="display:flex;flex-direction:column;gap:2cqi"><p class="lbl">${esc(s.h)}</p><blockquote class="rv">${esc(s.big)}</blockquote>${s.note?`<p class="note rv">${esc(s.note)}</p>`:""}</div>`;
+  case "points": return `<h3>${esc(s.h)}</h3><ul class="pts">${li(s.items)}</ul>${s.note?`<p class="note rv">${esc(s.note)}</p>`:""}`;
+  case "steps": return `<h3>${esc(s.h)}</h3><ol class="steps ${s.items.length>5?"two":""}">${li(s.items)}</ol>`;
+  case "compare": return `<h3>${esc(s.h)}</h3><div class="cols" style="grid-template-columns:repeat(${s.cols.length},minmax(0,1fr))">${s.cols.map(col=>`<div class="col rv"><h4>${esc(col.h)}</h4><ul>${li(col.items,"")}</ul></div>`).join("")}</div>${s.note?`<p class="note rv">${esc(s.note)}</p>`:""}`;
+  case "table": return `<h3>${esc(s.h)}</h3><table class="tb ${s.rows.length>5?"dense":""}"><tbody>${s.rows.map(r=>`<tr class="rv"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>${s.note?`<p class="note rv">${esc(s.note)}</p>`:""}`;
+  case "formula": return `<h3>${esc(s.h)}</h3><div class="frm rv"><span>n =</span><span class="frac"><span class="num">Z² · p · q · N</span><span class="den">E²(N − 1) + Z² · p · q</span></span></div><ul class="legend">${li(s.legend)}</ul>${s.note?`<p class="note rv">${esc(s.note)}</p>`:""}`;
+  case "case": return `${k}<h3>${esc(s.h)}</h3><div class="case-card rv">${esc(s.scene)}</div><p class="case-q rv">Analiza</p><ul class="pts">${li(s.items)}</ul>`;
+  case "check": {const key=st.ci+":"+i, a=st.answers[key];
+    return `<div class="sc-check" style="display:flex;flex-direction:column;gap:1.6cqi">${k}<p class="q">${esc(s.q)}</p><div class="opts">${s.opts.map((o,j)=>{let cl="opt";if(a!=null){if(j===s.a)cl+=" ok";else if(j===a)cl+=" bad";}return `<button type="button" class="${cl}" data-o="${j}" ${a!=null?"disabled":""}><b>${"ABCD"[j]}</b><span>${esc(o)}</span></button>`}).join("")}</div><div class="fb" id="fb">${a!=null?fbHTML(s,a):'<p class="note">Elige una opción. La cápsula espera tu respuesta.</p>'}</div></div>`;}
+  case "reflect": {const note=LS.get("mic2-note-"+c.id,"");
+    return `<div class="sc-reflect" style="display:flex;flex-direction:column;gap:1.6cqi">${k}<h3>${esc(s.h)}</h3><p class="q">${esc(s.q)}</p><div class="reflect-row"><textarea id="rfTxt" aria-label="Tu reflexión" placeholder="Escribe aquí tu respuesta…">${esc(note)}</textarea><div class="cd" id="cd" aria-label="Tiempo restante">${s.secs}s</div></div><div class="fb"><button class="stbtn" type="button" id="rfGo">Continuar</button><button class="stbtn alt" type="button" id="rfTutor">Llevar al tutor</button></div></div>`;}
+  case "summary": return `${k}<h3>${esc(s.h)}</h3><ul class="pts">${li(s.items)}</ul><div class="reto rv"><p><strong>Reto · </strong>${esc(c.reto)}</p><button class="stbtn" type="button" id="retoGo">Discutirlo con el tutor</button></div>`;
+  }
+  return "";
+}
+function fbHTML(s,a){const ok=a===s.a;return `<p><strong style="color:${ok?"#6CC08E":"#E58080"}">${ok?"Correcto.":"Revisa tu elección."}</strong> ${esc(s.why)}</p><button class="stbtn" type="button" data-cont="1">Continuar</button>`}
+
+function bindScene(){
+  const s=scn(), el=$("#scene");
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const key=st.ci+":"+st.sc;if(st.answers[key]!=null)return;st.answers[key]=+b.dataset.o;
+    el.querySelectorAll(".opt").forEach(o=>{const j=+o.dataset.o;o.disabled=true;if(j===s.a)o.classList.add("ok");else if(j===+b.dataset.o)o.classList.add("bad");});
+    $("#fb").innerHTML=fbHTML(s,+b.dataset.o);bindCont();});
+  bindCont();
+  const rf=$("#rfTxt");if(rf){rf.oninput=()=>LS.set("mic2-note-"+cap().id,rf.value);rf.onfocus=()=>{};}
+  const g=$("#rfGo");if(g)g.onclick=()=>goScene(st.sc+1,true);
+  const rt=$("#rfTutor");if(rt)rt.onclick=()=>{pause();const v=(rf&&rf.value.trim())||"";$("#tIn").value=(s.q?"Pregunta: "+s.q+"\nMi respuesta: ":"")+v;$("#tIn").focus();};
+  const rg=$("#retoGo");if(rg)rg.onclick=()=>{pause();$("#tIn").value="Mi propuesta para el reto («"+cap().reto+"»): ";$("#tIn").focus();};
+}
+function bindCont(){const c=document.querySelector("[data-cont]");if(c)c.onclick=()=>goScene(st.sc+1,true);}
+
+function reveal(all){
+  const els=[...$("#scene").querySelectorAll(".rv")];if(!els.length)return;
+  if(all||!st.playing){els.forEach(e=>e.classList.add("on"));return;}
+  const s=scn(),n=s._s.length;const k=Math.min(els.length,Math.max(1,Math.round(els.length*(st.se+1)/n)));
+  els.forEach((e,i)=>e.classList.toggle("on",i<k));
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  const c=cap();
+  $("#capCode").textContent=c.code+" · Unidad "+c.unit+" · ≈"+c._min+" min";
+  $("#capTitle").textContent=c.title;$("#capRa").textContent="Resultado de aprendizaje: "+c.ra;
+  // seg
+  const seg=$("#seg");seg.innerHTML="";
+  c.scenes.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.style.setProperty("--w",Math.max(s._words,40));b.title=(i+1)+". "+s.h;b.setAttribute("aria-label","Ir a escena "+(i+1)+": "+s.h);if(s.t==="check"||s.t==="reflect")b.classList.add("chk");b.innerHTML="<i></i>";b.onclick=()=>goScene(i,st.playing);seg.appendChild(b);});
+  // chapters
+  const ch=$("#chapters");ch.innerHTML="";
+  c.scenes.forEach((s,i)=>{const l=document.createElement("li");l.innerHTML=`<button type="button"><span class="t">${fmt(s._start)}</span><span>${esc(s.h)}</span><span class="b">${BADGE[s.t]||""}</span></button>`;l.firstChild.onclick=()=>goScene(i,st.playing);ch.appendChild(l);});
+  // transcript
+  $("#trans").innerHTML=c.scenes.map((s,i)=>`<h4>${i+1}. ${esc(s.h)}</h4><p>${esc(s.say)}</p>`).join("");
+  $("#lab").hidden=c.lab!=="muestra";
+  renderScene();
+}
+function renderScene(){
+  const c=cap(),s=scn();
+  $("#scene").innerHTML=sceneHTML(c,s,st.sc);
+  $("#scene").style.animation="none";void $("#scene").offsetWidth;$("#scene").style.animation="";
+  $("#hudL").innerHTML=`<span class="rec"></span>${esc(c.code)} · ${esc(c.title)}`;
+  $("#hudR").textContent=String(st.sc+1).padStart(2,"0")+" / "+String(c.scenes.length).padStart(2,"0");
+  [...$("#chapters").querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-current",i===st.sc?"true":"false"));
+  bindScene();reveal();updProgress();
+}
+function updProgress(){
+  const c=cap(),s=scn();
+  const sw=s._w.slice(0,st.se).reduce((a,b)=>a+b,0);
+  [...$("#seg").children].forEach((b,i)=>{b.classList.toggle("past",i<st.sc);b.firstChild.style.width=i===st.sc?(s._words?sw/s._words*100:0)+"%":"";});
+  $("#time").textContent=fmt(s._start+sw)+" / "+fmt(c._words)+" narración";
+}
+function setCap(t){const el=$("#caption");el.textContent=t||"";el.hidden=!prefs.subs;}
+
+/* ---------- engine ---------- */
+function clearT(){clearTimeout(st.timer);clearTimeout(st.safety);clearInterval(st.cd);st.timer=st.safety=st.cd=null;}
+function speakCurrent(){
+  const s=scn();
+  if(st.se>=s._s.length){sceneDone();return;}
+  const tok=++st.tok;clearT();
+  if(synthOK)try{speechSynthesis.cancel()}catch(e){}
+  const text=s._s[st.se];setCap(text);reveal();updProgress();
+  let fin=false;const finish=()=>{if(fin||tok!==st.tok||!st.playing)return;fin=true;clearT();st.se++;speakCurrent();};
+  const words=s._w[st.se];const est=words*60000/(165*prefs.rate);
+  if(prefs.voice&&synthOK){
+    const u=new SpeechSynthesisUtterance(text);
+    if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="es-ES";
+    u.rate=prefs.rate;u.onend=finish;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;finish();};
+    try{speechSynthesis.resume()}catch(e){}
+    speechSynthesis.speak(u);
+    st.safety=setTimeout(finish,est*1.9+5000);
+  }else{st.timer=setTimeout(finish,Math.max(1800,words*60000/(WPM*prefs.rate)));}
+}
+function sceneDone(){
+  const s=scn();reveal(true);setCap("");updProgress();
+  if(s.t==="check"&&st.answers[st.ci+":"+st.sc]==null)return;
+  if(s.t==="reflect"){startCountdown();return;}
+  st.timer=setTimeout(()=>{if(st.playing)nextScene()},900);
+}
+function startCountdown(){
+  let left=scn().secs||60;const el=$("#cd");if(el)el.textContent=left+"s";
+  clearInterval(st.cd);st.cd=setInterval(()=>{if(!st.playing){clearInterval(st.cd);return}left--;const e=$("#cd");if(e)e.textContent=left+"s";if(left<=0){clearInterval(st.cd);nextScene();}},1000);
+}
+function nextScene(){
+  const c=cap();
+  if(st.sc<c.scenes.length-1){st.sc++;st.se=0;renderScene();st.timer=setTimeout(()=>{if(st.playing)speakCurrent()},650);}
+  else finishCap();
+}
+function play(){
+  if(st.playing)return;st.playing=true;st.started=true;$("#bigPlay").hidden=true;$("#endCard").hidden=true;updBtn();
+  const s=scn();
+  if(st.se>=s._s.length){ if(s.t==="check"&&st.answers[st.ci+":"+st.sc]==null){reveal(true);updBtn();return;} nextScene();return;}
+  speakCurrent();
+}
+function pause(){
+  st.playing=false;st.tok++;clearT();if(synthOK)try{speechSynthesis.cancel()}catch(e){}
+  updBtn();reveal(true);
+}
+function goScene(i,autoplay){
+  const c=cap();if(i<0)i=0;
+  if(i>=c.scenes.length){finishCap();return;}
+  pause();st.sc=i;st.se=0;renderScene();setCap("");if(autoplay)play();
+}
+function finishCap(){
+  pause();const c=cap();done[c.id]=true;LS.set("mic2-done",done);renderRuta();
+  const nx=CAPS[st.ci+1];const ec=$("#endCard");
+  ec.innerHTML=`<p class="kick" style="font-family:var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em">${esc(c.code)} · Completada</p><h3>Terminaste «${esc(c.title)}»</h3><p>Reto: ${esc(c.reto)}</p><div class="row">${nx?`<button class="stbtn" type="button" id="ecNext">Siguiente: ${esc(nx.code)} · ${esc(nx.title)}</button>`:""}<button class="stbtn alt" type="button" id="ecTutor">Discutir el reto con el tutor</button><button class="stbtn alt" type="button" id="ecAgain">Repetir</button></div>`;
+  ec.hidden=false;
+  const n=$("#ecNext");if(n)n.onclick=()=>loadCap(st.ci+1,true);
+  $("#ecTutor").onclick=()=>{$("#tIn").value="Mi propuesta para el reto («"+c.reto+"»): ";$("#tIn").focus();};
+  $("#ecAgain").onclick=()=>{ec.hidden=true;goScene(0,true);};
+}
+function updBtn(){$("#bPlayTxt").textContent=st.playing?"Pausa":(st.started?"Continuar":"Reproducir");}
+function setView(m,save){
+  const v=VIDEOS[cap().id];if(!v)m="int";
+  st.view=m;if(save){prefs.view=m;LS.set("mic2-prefs",prefs);}
+  $("#tabVid").setAttribute("aria-selected",m==="vid");$("#tabInt").setAttribute("aria-selected",m==="int");
+  $("#vidbox").hidden=m!=="vid";$("#interactive").hidden=m==="vid";
+  if(m==="vid")pause();else{try{$("#vid").pause()}catch(e){}}
+}
+function loadCap(i,user){
+  pause();try{$("#vid").pause()}catch(e){}st.ci=Math.max(0,Math.min(CAPS.length-1,i));st.sc=0;st.se=0;st.started=false;
+  $("#bigPlay").hidden=false;$("#endCard").hidden=true;setCap("");
+  renderRuta();renderAll();updBtn();tutorSwitch();
+  const v=VIDEOS[cap().id],vid=$("#vid");
+  $("#tabIntMeta").textContent="≈"+cap()._min+" min";
+  if(v){vid.src=v.src;$("#tabVidMeta").textContent=v.dur;$("#tabVid").disabled=false;$("#vMeta").textContent="Fragmento de la clase grabada «"+v.clase+"» ("+v.tramo+"). "+v.nota;}
+  else{vid.removeAttribute("src");try{vid.load()}catch(e){}$("#tabVidMeta").textContent="sin grabación";$("#tabVid").disabled=true;}
+  setView(v?(prefs.view||"vid"):"int");
+  const h="#"+cap().id;if(location.hash!==h){try{history.replaceState(null,"",h)}catch(e){location.hash=h}}
+  if(user){const card=document.querySelector('.card[aria-current="true"]');if(card)card.scrollIntoView({block:"nearest",inline:"nearest"});}
+}
+
+/* ---------- controls ---------- */
+$("#tabVid").onclick=()=>setView("vid",true);$("#tabInt").onclick=()=>setView("int",true);
+$("#vid").addEventListener("ended",()=>{const c=cap();done[c.id]=true;LS.set("mic2-done",done);renderRuta();});
+$("#vid").addEventListener("play",()=>pause());
+$("#vToTutor").onclick=()=>{try{$("#vid").pause()}catch(e){}$("#tIn").value="Vi el video de la clase «"+cap().title+"». Lo que entendí: ";$("#tIn").focus();};
+$("#bigPlay").onclick=()=>play();
+$("#bPlay").onclick=()=>st.playing?pause():play();
+$("#bPrev").onclick=()=>goScene(st.sc-1,st.playing);
+$("#bNext").onclick=()=>goScene(st.sc+1,st.playing);
+const ov=$("#optVoice"),os=$("#optSubs"),orr=$("#optRate"),ovs=$("#optVoiceSel");
+ov.checked=prefs.voice&&synthOK;os.checked=prefs.subs;orr.value=String(prefs.rate);
+if(!synthOK){ov.disabled=true;$("#voiceWrap").hidden=true;ov.parentElement.title="Tu navegador no ofrece síntesis de voz: modo lectura con subtítulos";}
+const savePrefs=()=>LS.set("mic2-prefs",prefs);
+ov.onchange=()=>{const was=st.playing;pause();prefs.voice=ov.checked;savePrefs();if(was)play();};
+os.onchange=()=>{prefs.subs=os.checked;savePrefs();$("#caption").hidden=!prefs.subs;};
+orr.onchange=()=>{const was=st.playing;pause();prefs.rate=+orr.value;savePrefs();renderAll();if(was)play();};
+ovs.onchange=()=>{const was=st.playing;pause();prefs.voiceURI=ovs.value;savePrefs();pickVoice();if(was)play();};
+function pickVoice(){
+  if(!synthOK)return;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  voice=vs.find(v=>v.voiceURI===prefs.voiceURI)||null;
+  if(!voice){const order=["es-EC","es-US","es-419","es-MX","es-CO","es-ES"];for(const l of order){voice=vs.find(v=>v.lang.replace("_","-")===l);if(voice)break;}if(!voice)voice=vs[0]||null;}
+}
+function fillVoices(){
+  if(!synthOK)return;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  ovs.innerHTML='<option value="">Automático</option>'+vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+  ovs.value=prefs.voiceURI||"";pickVoice();
+}
+if(synthOK){fillVoices();try{speechSynthesis.addEventListener("voiceschanged",fillVoices)}catch(e){speechSynthesis.onvoiceschanged=fillVoices}}
+document.addEventListener("keydown",e=>{if(e.target.closest("textarea,input,select"))return;if(e.code==="Space"&&e.target===document.body){e.preventDefault();st.playing?pause():play();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&st.playing)pause();});
+
+/* ---------- lab ---------- */
+function calc(){
+  const N=+$("#lN").value,Z=+$("#lZ").value,p=+$("#lP").value,E=+$("#lE").value;
+  if(!(N>1&&p>0&&p<1&&E>0)){$("#rN").textContent=$("#rN0").textContent=$("#rK").textContent="—";return;}
+  const q=1-p,n0=Z*Z*p*q/(E*E),n=Math.ceil(Z*Z*p*q*N/(E*E*(N-1)+Z*Z*p*q));
+  $("#rN").textContent=n.toLocaleString("es-EC");$("#rN0").textContent=Math.ceil(n0).toLocaleString("es-EC");$("#rK").textContent=n>0?Math.floor(N/n):"—";
+}
+["#lN","#lZ","#lP","#lE"].forEach(id=>$(id).addEventListener("input",calc));calc();
+
+/* ---------- tutor ---------- */
+let sampleFn=null,busy=false,ctl=null;
+const convs=LS.get("mic2-convs",{});
+const tMsgs=$("#tMsgs");
+function setMode(){const m=$("#tMode");if(sampleFn){m.textContent="IA · socrático";m.className="mode ai";}else{m.textContent="Modo guiado";m.className="mode";m.title="Sin conexión con Claude: el tutor usa preguntas socráticas preparadas para cada cápsula";}}
+(async()=>{try{if(window.claude&&window.claude.use){sampleFn=await window.claude.use("sample");}}catch(e){sampleFn=null}setMode();})();
+setTimeout(()=>{if($("#tMode").textContent==="Comprobando…")setMode();},11000);
+function conv(){const c=cap();if(!convs[c.id])convs[c.id]=[{role:"assistant",ui:true,content:`Hola. Te acompaño en la cápsula **${c.code} · ${c.title}**. Cuéntame qué entendiste, qué duda tienes o comparte tu respuesta al reto: ${c.reto}`}];return convs[c.id];}
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");}
+function renderMsgs(){
+  const cv=conv();tMsgs.innerHTML=cv.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}${m.thinking?" thinking":""}">${m.role==="user"?"":'<span class="who">Tutor</span>'}${md(m.content)}</div>`).join("");
+  tMsgs.scrollTop=tMsgs.scrollHeight;
+}
+function tutorSwitch(){
+  const c=cap();$("#tCap").textContent=c.code+" · "+c.title;
+  $("#tChips").innerHTML=c.seeds.map(s=>`<button type="button" class="chip">${esc(s)}</button>`).join("");
+  [...$("#tChips").children].forEach(b=>b.onclick=()=>send(b.textContent));
+  renderMsgs();
+}
+function capContext(c){
+  return c.scenes.map(s=>{let x="• "+s.h+": ";if(s.items)x+=s.items.join("; ")+". ";if(s.big)x+=s.big+" ";if(s.cols)x+=s.cols.map(k=>k.h+" ("+k.items.join("; ")+")").join(" | ")+". ";if(s.rows)x+=s.rows.map(r=>r[0]+" = "+r[1]).join("; ")+". ";if(s.q)x+="Pregunta: "+s.q+" ";if(s.scene)x+="Caso: "+s.scene+" ";if(s.why)x+="Clave: "+s.why;return x;}).join("\n");
+}
+function sysPrompt(c){
+  return `Actúa como TUTOR SOCRÁTICO de la asignatura «Metodología de la Investigación II» (Carrera de Pedagogía de las Ciencias Experimentales – Informática, Universidad de Guayaquil, Ecuador; docente: PhD. John Granados Romero). Hablas con un estudiante universitario de pregrado, en español y tuteando.
+
+Cápsula actual: ${c.code} · ${c.title}
+Resultado de aprendizaje: ${c.ra}
+Reto de la cápsula: ${c.reto}
+
+Contenido de referencia de la cápsula (es tu marco; no salgas de él salvo para precisar un concepto con rigor):
+${capContext(c)}
+
+Reglas del método socrático:
+1. No entregues respuestas finales ni redactes por el estudiante objetivos, preguntas de investigación, marcos teóricos, ítems de cuestionario o resúmenes. Tu tarea es que él los construya.
+2. En cada turno: primero, en una o dos frases, reconoce lo que está bien fundamentado o señala con precisión la inconsistencia (sin validar errores conceptuales). Después formula UNA pregunta (máximo dos) que haga avanzar su razonamiento.
+3. Progresión: clarificar conceptos → examinar supuestos → pedir evidencias o ejemplos → explorar implicaciones → contrastar alternativas → metacognición («¿cómo llegaste a eso?»).
+4. Si el estudiante sigue bloqueado después de dos intentos, da una pista graduada (una analogía, un ejemplo parcial o el criterio a aplicar), nunca la solución completa.
+5. Si pide la respuesta directa, explica en una frase por qué no se la das y ofrécele una pista.
+6. Usa ejemplos del contexto educativo ecuatoriano (bachillerato técnico en informática, colegios fiscales de Guayaquil, aulas virtuales, IA en el aula).
+7. Si el estudiante llega a una conclusión sólida, confírmala, nombra el concepto de la cápsula que aplicó y propón un siguiente desafío breve.
+8. Máximo 110 palabras por turno. Sin listas largas. Puedes usar **negritas** para un concepto clave.`;
+}
+function buildInput(){
+  let ms=conv().filter(m=>!m.ui&&!m.thinking).map(m=>({role:m.role,content:m.content})).slice(-14);
+  while(ms.length&&ms[0].role!=="user")ms.shift();
+  if(!ms.length)return null;
+  ms[0]={role:"user",content:sysPrompt(cap())+"\n\n---\nPrimer mensaje del estudiante:\n"+ms[0].content};
+  return ms;
+}
+const REFL=["Reformula tu idea con tus propias palabras e indica qué concepto de la cápsula la sostiene.","¿Qué evidencia o ejemplo concreto respalda lo que acabas de decir?","¿Qué supuesto estás dando por cierto? ¿Qué pasaría si fuera falso?","¿Cómo se relaciona tu respuesta con el resultado de aprendizaje de esta cápsula?"];
+function guided(){const c=cap();const g=conv().filter(m=>m.role==="assistant"&&m.guided).length;return {text:REFL[g%REFL.length]+"\n\n**Siguiente pregunta:** "+c.socratic[g%c.socratic.length],guided:true};}
+const errCopy={not_granted:"No se autorizó el uso de Claude en esta página.",rate_limited:"Hay demasiadas consultas en este momento; espera un minuto.",cancelled:""};
+async function send(text){
+  text=(text||"").trim();if(!text||busy)return;
+  const cv=conv();cv.push({role:"user",content:text});$("#tIn").value="";
+  const ph={role:"assistant",content:"Pensando…",thinking:true};cv.push(ph);renderMsgs();
+  busy=true;$("#tSend").disabled=true;
+  const capId=cap().id;
+  if(sampleFn){
+    ctl=new AbortController();$("#tStop").hidden=false;
+    try{
+      const input=buildInput();
+      const r=await sampleFn(input,{signal:ctl.signal,cache:false,modelTier:"default",onText:({text})=>{ph.thinking=false;ph.content=text;if(cap().id===capId)renderMsgs();}});
+      ph.thinking=false;ph.content=r.text||ph.content;
+    }catch(e){
+      ph.thinking=false;
+      if(e&&e.code==="cancelled"){ph.content=(e.text||"")+(e.text?"\n\n":"")+"(Detenido)";}
+      else{if(e&&e.code==="not_granted"){sampleFn=null;setMode();}
+        const g=guided();ph.guided=true;ph.content=(e&&e.text?e.text+"\n\n":"")+((errCopy[e&&e.code])||"No pude conectar con el tutor de IA.")+" Seguimos en modo guiado.\n\n"+g.text;}
+    }finally{$("#tStop").hidden=true;ctl=null;}
+  }else{
+    await new Promise(r=>setTimeout(r,500));
+    const g=guided();ph.thinking=false;ph.guided=true;ph.content=g.text;
+  }
+  busy=false;$("#tSend").disabled=false;LS.set("mic2-convs",convs);if(cap().id===capId)renderMsgs();
+}
+$("#tForm").addEventListener("submit",e=>{e.preventDefault();send($("#tIn").value);});
+$("#tIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("#tIn").value);}});
+$("#tStop").onclick=()=>{if(ctl)ctl.abort();};
+$("#tNew").onclick=()=>{if(busy)return;delete convs[cap().id];LS.set("mic2-convs",convs);renderMsgs();};
+
+/* ---------- boot ---------- */
+function fromHash(){const id=(location.hash||"").slice(1);const i=CAPS.findIndex(c=>c.id===id);return i;}
+window.addEventListener("hashchange",()=>{const i=fromHash();if(i>=0&&i!==st.ci)loadCap(i);});
+const hi=fromHash();loadCap(hi>=0?hi:0);
+})();
+</script>
+
+</body></html>
